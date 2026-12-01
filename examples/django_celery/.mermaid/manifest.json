@@ -1,0 +1,4949 @@
+{
+ "schema_version": 1,
+ "generator": {
+  "name": "mermaid-lens",
+  "version": "0.1.0",
+  "mermaid_py": "0.9.0"
+ },
+ "project": {
+  "name": "django_celery",
+  "git_revision": "6b58dc16cbfb2055e017e1af67abe424969a6c94",
+  "git_branch": "master",
+  "analyzed_at": "2026-12-01T13:14:27+00:00",
+  "dirty_files": [
+   ".mermaid/architecture/backend-components.mmd",
+   ".mermaid/architecture/containers.mmd",
+   ".mermaid/architecture/infrastructure.mmd",
+   ".mermaid/architecture/system-context.mmd",
+   ".mermaid/config.json",
+   ".mermaid/data/data-flow.mmd",
+   ".mermaid/data/database-erd.mmd",
+   ".mermaid/dependencies/module-dependencies.mmd",
+   ".mermaid/index.md",
+   ".mermaid/manifest.json",
+   ".mermaid/rendered/architecture/backend-components.svg",
+   ".mermaid/rendered/architecture/containers.svg",
+   ".mermaid/rendered/architecture/infrastructure.svg",
+   ".mermaid/rendered/architecture/system-context.svg",
+   ".mermaid/rendered/data/data-flow.svg",
+   ".mermaid/rendered/data/database-erd.svg",
+   ".mermaid/rendered/dependencies/module-dependencies.svg",
+   ".mermaid/rendered/workflows/api-lifecycle.svg",
+   ".mermaid/rendered/workflows/authentication.svg",
+   ".mermaid/rendered/workflows/background-jobs.svg",
+   ".mermaid/rendered/workflows/payments.svg",
+   ".mermaid/reports/architecture-drift.md",
+   ".mermaid/reports/generation-report.md",
+   ".mermaid/workflows/api-lifecycle.mmd",
+   ".mermaid/workflows/authentication.mmd",
+   ".mermaid/workflows/background-jobs.mmd",
+   ".mermaid/workflows/payments.mmd"
+  ]
+ },
+ "summary": {
+  "languages": {
+   "python": 28
+  },
+  "frameworks": [
+   "Django",
+   "Django REST Framework"
+  ],
+  "counts": {
+   "app": 1,
+   "auth": 2,
+   "ci": 1,
+   "container": 5,
+   "database": 1,
+   "decision": 1,
+   "entrypoint": 2,
+   "external": 2,
+   "model": 6,
+   "module": 6,
+   "queue": 1,
+   "route": 7,
+   "scheduler": 1,
+   "task": 3,
+   "tests": 1,
+   "worker": 1
+  },
+  "extractors": {
+   "manifests": "ok",
+   "python": "ok",
+   "javascript": "not-applicable",
+   "sqlalchemy": "not-applicable",
+   "prisma": "not-applicable",
+   "nextjs": "not-applicable",
+   "django": "ok",
+   "fastapi": "not-applicable",
+   "celery": "ok",
+   "docker": "ok",
+   "aws": "not-applicable",
+   "ci": "ok",
+   "decisions": "ok"
+  }
+ },
+ "technologies": [
+  {
+   "name": "JWT",
+   "category": "auth",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 43,
+     "symbol": "REST_FRAMEWORK",
+     "detail": "rest_framework_simplejwt.authentication.JWTAuthentication"
+    }
+   ]
+  },
+  {
+   "name": "Simple JWT",
+   "category": "auth",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "requirements.txt",
+     "line": 3,
+     "symbol": "djangorestframework-simplejwt",
+     "detail": "djangorestframework-simplejwt==5.3.1"
+    }
+   ]
+  },
+  {
+   "name": "GitHub Actions",
+   "category": "ci",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": ".github/workflows/ci.yml"
+    }
+   ]
+  },
+  {
+   "name": "PostgreSQL",
+   "category": "database",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "requirements.txt",
+     "line": 5,
+     "symbol": "psycopg2-binary",
+     "detail": "psycopg2-binary==2.9.9"
+    },
+    {
+     "file": "config/settings.py",
+     "line": 32,
+     "symbol": "DATABASES",
+     "detail": "ENGINE django.db.backends.postgresql"
+    },
+    {
+     "file": "docker-compose.yml",
+     "line": 27,
+     "symbol": "db",
+     "detail": "image postgres:16"
+    }
+   ]
+  },
+  {
+   "name": "Django",
+   "category": "framework",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "requirements.txt",
+     "line": 1,
+     "symbol": "django",
+     "detail": "Django==5.0.6"
+    },
+    {
+     "file": "config/settings.py"
+    }
+   ]
+  },
+  {
+   "name": "Django REST Framework",
+   "category": "framework",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "requirements.txt",
+     "line": 2,
+     "symbol": "djangorestframework",
+     "detail": "djangorestframework==3.15.1"
+    }
+   ]
+  },
+  {
+   "name": "Docker",
+   "category": "infra",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "Dockerfile",
+     "line": 1,
+     "symbol": "FROM",
+     "detail": "python:3.12-slim"
+    }
+   ]
+  },
+  {
+   "name": "Docker Compose",
+   "category": "infra",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "docker-compose.yml"
+    }
+   ]
+  },
+  {
+   "name": "Python",
+   "category": "language",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "apps/__init__.py",
+     "detail": "28 file(s)"
+    }
+   ]
+  },
+  {
+   "name": "Celery",
+   "category": "queue",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "requirements.txt",
+     "line": 4,
+     "symbol": "celery",
+     "detail": "celery[redis]==5.4.0"
+    }
+   ]
+  },
+  {
+   "name": "Redis",
+   "category": "queue",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 50,
+     "symbol": "CELERY_BROKER_URL",
+     "detail": "redis://redis:6379/0"
+    },
+    {
+     "file": "docker-compose.yml",
+     "line": 35,
+     "symbol": "redis",
+     "detail": "image redis:7-alpine"
+    }
+   ]
+  },
+  {
+   "name": "Gunicorn",
+   "category": "server",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "requirements.txt",
+     "line": 8,
+     "symbol": "gunicorn",
+     "detail": "gunicorn==22.0.0"
+    }
+   ]
+  },
+  {
+   "name": "pytest",
+   "category": "testing",
+   "verification": "VERIFIED",
+   "evidence": [
+    {
+     "file": "requirements.txt",
+     "line": 9,
+     "symbol": "pytest",
+     "detail": "pytest==8.2.0"
+    }
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "app:django",
+   "name": "Django backend (config)",
+   "kind": "app",
+   "layer": "backend",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/settings.py",
+    "manage.py"
+   ],
+   "evidence": [
+    {
+     "file": "manage.py"
+    },
+    {
+     "file": "config/settings.py"
+    },
+    {
+     "file": "config/settings.py",
+     "line": 20,
+     "symbol": "MIDDLEWARE"
+    }
+   ],
+   "attrs": {
+    "containers": [
+     "web"
+    ],
+    "framework": "Django",
+    "installed_apps": [
+     "django.contrib.admin",
+     "django.contrib.auth",
+     "django.contrib.contenttypes",
+     "django.contrib.sessions",
+     "rest_framework",
+     "apps.accounts",
+     "apps.orders",
+     "apps.payments",
+     "apps.notifications"
+    ],
+    "local_apps": [
+     "accounts",
+     "orders",
+     "payments",
+     "notifications"
+    ],
+    "middleware": [
+     "SecurityMiddleware",
+     "SessionMiddleware",
+     "CommonMiddleware",
+     "CsrfViewMiddleware",
+     "AuthenticationMiddleware"
+    ],
+    "root_dir": "",
+    "root_urlconf": "config/urls.py",
+    "settings": [
+     "config/settings.py"
+    ]
+   },
+   "keywords": [
+    "api",
+    "backend",
+    "django",
+    "server"
+   ]
+  },
+  {
+   "id": "auth:django-session",
+   "name": "Django authentication (sessions)",
+   "kind": "auth",
+   "layer": "backend",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/settings.py"
+   ],
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 8,
+     "symbol": "INSTALLED_APPS",
+     "detail": "django.contrib.auth"
+    },
+    {
+     "file": "config/settings.py",
+     "line": 20,
+     "symbol": "MIDDLEWARE",
+     "detail": "AuthenticationMiddleware"
+    },
+    {
+     "file": "config/settings.py",
+     "line": 43,
+     "symbol": "REST_FRAMEWORK",
+     "detail": "rest_framework.authentication.SessionAuthentication"
+    }
+   ],
+   "attrs": {
+    "framework": "Django",
+    "mechanism": "session",
+    "user_model": "accounts.User"
+   },
+   "keywords": [
+    "auth",
+    "authentication",
+    "login",
+    "password",
+    "session",
+    "token",
+    "user"
+   ]
+  },
+  {
+   "id": "auth:jwt",
+   "name": "JWT bearer tokens (Simple JWT)",
+   "kind": "auth",
+   "layer": "backend",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/settings.py"
+   ],
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 43,
+     "symbol": "REST_FRAMEWORK",
+     "detail": "rest_framework_simplejwt.authentication.JWTAuthentication"
+    }
+   ],
+   "attrs": {
+    "framework": "Django REST Framework",
+    "mechanism": "jwt",
+    "user_model": "accounts.User"
+   },
+   "keywords": [
+    "auth",
+    "authentication",
+    "jwt",
+    "login",
+    "token",
+    "user"
+   ]
+  },
+  {
+   "id": "ci:github-workflows-ci-yml",
+   "name": "CI (GitHub Actions)",
+   "kind": "ci",
+   "layer": "quality",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    ".github/workflows/ci.yml"
+   ],
+   "evidence": [
+    {
+     "file": ".github/workflows/ci.yml",
+     "symbol": "CI"
+    }
+   ],
+   "attrs": {
+    "jobs": [
+     "test"
+    ],
+    "stages": [
+     "test",
+     "lint"
+    ],
+    "system": "GitHub Actions",
+    "triggers": [
+     "push",
+     "branches",
+     "main",
+     "pull_request"
+    ]
+   },
+   "keywords": [
+    "actions",
+    "build",
+    "cd",
+    "ci",
+    "deploy",
+    "github",
+    "lint",
+    "pipeline",
+    "test"
+   ]
+  },
+  {
+   "id": "container:beat",
+   "name": "beat",
+   "kind": "container",
+   "layer": "infra",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "docker-compose.yml"
+   ],
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 22,
+     "symbol": "beat",
+     "detail": "compose service (build: )"
+    }
+   ],
+   "attrs": {
+    "build_context": "",
+    "command": "celery -A config beat -l info",
+    "compose_file": "docker-compose.yml",
+    "depends_on": [
+     "redis"
+    ],
+    "dockerfile": "Dockerfile",
+    "env_keys": [],
+    "image": null,
+    "ports": [],
+    "role": "scheduler",
+    "volumes": []
+   },
+   "keywords": [
+    "beat",
+    "container",
+    "docker",
+    "scheduler",
+    "service"
+   ]
+  },
+  {
+   "id": "container:db",
+   "name": "db",
+   "kind": "container",
+   "layer": "infra",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "docker-compose.yml"
+   ],
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 27,
+     "symbol": "db",
+     "detail": "compose service (postgres:16)"
+    }
+   ],
+   "attrs": {
+    "build_context": null,
+    "command": null,
+    "compose_file": "docker-compose.yml",
+    "depends_on": [],
+    "dockerfile": null,
+    "env_keys": [
+     "POSTGRES_DB",
+     "POSTGRES_USER",
+     "POSTGRES_PASSWORD"
+    ],
+    "image": "postgres:16",
+    "ports": [],
+    "role": "database",
+    "volumes": [
+     "pgdata"
+    ]
+   },
+   "keywords": [
+    "container",
+    "database",
+    "db",
+    "docker",
+    "postgres",
+    "service"
+   ]
+  },
+  {
+   "id": "container:redis",
+   "name": "redis",
+   "kind": "container",
+   "layer": "infra",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "docker-compose.yml"
+   ],
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 35,
+     "symbol": "redis",
+     "detail": "compose service (redis:7-alpine)"
+    }
+   ],
+   "attrs": {
+    "build_context": null,
+    "command": null,
+    "compose_file": "docker-compose.yml",
+    "depends_on": [],
+    "dockerfile": null,
+    "env_keys": [],
+    "image": "redis:7-alpine",
+    "ports": [],
+    "role": "cache",
+    "volumes": []
+   },
+   "keywords": [
+    "cache",
+    "container",
+    "docker",
+    "redis",
+    "service"
+   ]
+  },
+  {
+   "id": "container:web",
+   "name": "web",
+   "kind": "container",
+   "layer": "infra",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "docker-compose.yml"
+   ],
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 2,
+     "symbol": "web",
+     "detail": "compose service (build: )"
+    }
+   ],
+   "attrs": {
+    "build_context": "",
+    "command": "gunicorn config.wsgi:application --bind 0.0.0.0:8000",
+    "compose_file": "docker-compose.yml",
+    "depends_on": [
+     "db",
+     "redis"
+    ],
+    "dockerfile": "Dockerfile",
+    "env_keys": [
+     "POSTGRES_HOST",
+     "CELERY_BROKER_URL"
+    ],
+    "image": null,
+    "ports": [
+     "8000:8000"
+    ],
+    "role": "app",
+    "volumes": []
+   },
+   "keywords": [
+    "app",
+    "container",
+    "docker",
+    "service",
+    "web"
+   ]
+  },
+  {
+   "id": "container:worker",
+   "name": "worker",
+   "kind": "container",
+   "layer": "infra",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "docker-compose.yml"
+   ],
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 13,
+     "symbol": "worker",
+     "detail": "compose service (build: )"
+    }
+   ],
+   "attrs": {
+    "build_context": "",
+    "command": "celery -A config worker -l info",
+    "compose_file": "docker-compose.yml",
+    "depends_on": [
+     "db",
+     "redis"
+    ],
+    "dockerfile": "Dockerfile",
+    "env_keys": [
+     "POSTGRES_HOST",
+     "CELERY_BROKER_URL"
+    ],
+    "image": null,
+    "ports": [],
+    "role": "worker",
+    "volumes": []
+   },
+   "keywords": [
+    "container",
+    "docker",
+    "service",
+    "worker"
+   ]
+  },
+  {
+   "id": "db:postgresql",
+   "name": "PostgreSQL",
+   "kind": "database",
+   "layer": "data",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/settings.py",
+    "docker-compose.yml"
+   ],
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 32,
+     "symbol": "DATABASES",
+     "detail": "ENGINE django.db.backends.postgresql"
+    },
+    {
+     "file": "docker-compose.yml",
+     "line": 27,
+     "symbol": "db",
+     "detail": "image postgres:16"
+    }
+   ],
+   "attrs": {},
+   "keywords": [
+    "database",
+    "db",
+    "postgresql",
+    "sql"
+   ]
+  },
+  {
+   "id": "decision:docs-adr-0001-celery-for-payment-retries-md",
+   "name": "1. Use Celery for payment retries",
+   "kind": "decision",
+   "layer": "docs",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "docs/adr/0001-celery-for-payment-retries.md"
+   ],
+   "evidence": [
+    {
+     "file": "docs/adr/0001-celery-for-payment-retries.md",
+     "line": 1,
+     "detail": "decision record"
+    }
+   ],
+   "attrs": {
+    "file": "docs/adr/0001-celery-for-payment-retries.md",
+    "status": "Accepted"
+   },
+   "keywords": [
+    "accepted",
+    "adr",
+    "apps",
+    "autoretry",
+    "backoff",
+    "blocks",
+    "cards",
+    "celery",
+    "charge",
+    "charges",
+    "checkout",
+    "consequences",
+    "consistent",
+    "context",
+    "decision",
+    "eventually",
+    "every",
+    "exponential",
+    "fail",
+    "failed",
+    "immediately",
+    "inside",
+    "minutes",
+    "payment",
+    "payments",
+    "request",
+    "retries",
+    "retry",
+    "retrying",
+    "returns",
+    "status",
+    "stripe",
+    "sweep",
+    "task",
+    "transiently",
+    "with"
+   ]
+  },
+  {
+   "id": "entry:config/wsgi.py",
+   "name": "config/wsgi.py",
+   "kind": "entrypoint",
+   "layer": "backend",
+   "group": "mod:py:config",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/wsgi.py"
+   ],
+   "evidence": [
+    {
+     "file": "config/wsgi.py",
+     "symbol": "config.wsgi",
+     "detail": "WSGI application entry point"
+    }
+   ],
+   "attrs": {
+    "reason": "WSGI application entry point"
+   },
+   "keywords": [
+    "entrypoint",
+    "main",
+    "startup"
+   ]
+  },
+  {
+   "id": "entry:manage.py",
+   "name": "manage.py",
+   "kind": "entrypoint",
+   "layer": "backend",
+   "group": "mod:py:.",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "manage.py"
+   ],
+   "evidence": [
+    {
+     "file": "manage.py",
+     "symbol": "manage",
+     "detail": "Django management entry point"
+    }
+   ],
+   "attrs": {
+    "reason": "Django management entry point"
+   },
+   "keywords": [
+    "entrypoint",
+    "main",
+    "startup"
+   ]
+  },
+  {
+   "id": "ext:sendgrid",
+   "name": "SendGrid",
+   "kind": "external",
+   "layer": "external",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/notifications/tasks.py",
+    "requirements.txt"
+   ],
+   "evidence": [
+    {
+     "file": "apps/notifications/tasks.py",
+     "line": 2,
+     "detail": "import sendgrid"
+    },
+    {
+     "file": "requirements.txt",
+     "line": 7,
+     "symbol": "sendgrid",
+     "detail": "sendgrid==6.11.0"
+    },
+    {
+     "file": "apps/notifications/tasks.py",
+     "line": 3,
+     "detail": "import sendgrid.helpers.mail"
+    }
+   ],
+   "attrs": {
+    "via": "sdk"
+   },
+   "keywords": [
+    "external",
+    "integration",
+    "sendgrid"
+   ]
+  },
+  {
+   "id": "ext:stripe",
+   "name": "Stripe",
+   "kind": "external",
+   "layer": "external",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "apps/payments/views.py",
+    "requirements.txt"
+   ],
+   "evidence": [
+    {
+     "file": "apps/payments/services.py",
+     "line": 1,
+     "detail": "import stripe"
+    },
+    {
+     "file": "requirements.txt",
+     "line": 6,
+     "symbol": "stripe",
+     "detail": "stripe==9.9.0"
+    },
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 1,
+     "detail": "import stripe"
+    },
+    {
+     "file": "apps/payments/views.py",
+     "line": 1,
+     "detail": "import stripe"
+    }
+   ],
+   "attrs": {
+    "via": "sdk"
+   },
+   "keywords": [
+    "external",
+    "integration",
+    "stripe"
+   ]
+  },
+  {
+   "id": "mod:py:.",
+   "name": "(project root)",
+   "kind": "module",
+   "layer": "backend",
+   "group": "mod:py:.",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "manage.py"
+   ],
+   "evidence": [
+    {
+     "file": "manage.py",
+     "symbol": "manage"
+    }
+   ],
+   "attrs": {
+    "language": "python",
+    "path": "",
+    "roles": {
+     "Core": [
+      "manage.py"
+     ]
+    }
+   },
+   "keywords": []
+  },
+  {
+   "id": "mod:py:apps/accounts",
+   "name": "apps/accounts/",
+   "kind": "module",
+   "layer": "backend",
+   "group": "mod:py:apps/accounts",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/accounts/__init__.py",
+    "apps/accounts/models.py",
+    "apps/accounts/serializers.py",
+    "apps/accounts/urls.py",
+    "apps/accounts/views.py",
+    "config/settings.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/accounts/models.py",
+     "symbol": "apps.accounts.models"
+    },
+    {
+     "file": "apps/accounts/serializers.py",
+     "symbol": "apps.accounts.serializers"
+    },
+    {
+     "file": "apps/accounts/urls.py",
+     "symbol": "apps.accounts.urls"
+    },
+    {
+     "file": "apps/accounts/views.py",
+     "symbol": "apps.accounts.views"
+    },
+    {
+     "file": "apps/accounts/__init__.py",
+     "symbol": "apps.accounts"
+    },
+    {
+     "file": "config/settings.py",
+     "line": 8,
+     "symbol": "INSTALLED_APPS",
+     "detail": "apps.accounts"
+    }
+   ],
+   "attrs": {
+    "django_app": "accounts",
+    "language": "python",
+    "path": "apps/accounts",
+    "roles": {
+     "Models": [
+      "apps/accounts/models.py"
+     ],
+     "Schemas": [
+      "apps/accounts/serializers.py"
+     ],
+     "Routing": [
+      "apps/accounts/urls.py"
+     ],
+     "API": [
+      "apps/accounts/views.py"
+     ]
+    }
+   },
+   "keywords": [
+    "accounts",
+    "apps"
+   ]
+  },
+  {
+   "id": "mod:py:apps/notifications",
+   "name": "apps/notifications/",
+   "kind": "module",
+   "layer": "backend",
+   "group": "mod:py:apps/notifications",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/notifications/__init__.py",
+    "apps/notifications/tasks.py",
+    "config/settings.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/notifications/tasks.py",
+     "symbol": "apps.notifications.tasks"
+    },
+    {
+     "file": "apps/notifications/__init__.py",
+     "symbol": "apps.notifications"
+    },
+    {
+     "file": "config/settings.py",
+     "line": 8,
+     "symbol": "INSTALLED_APPS",
+     "detail": "apps.notifications"
+    }
+   ],
+   "attrs": {
+    "django_app": "notifications",
+    "language": "python",
+    "path": "apps/notifications",
+    "roles": {
+     "Tasks": [
+      "apps/notifications/tasks.py"
+     ]
+    }
+   },
+   "keywords": [
+    "apps",
+    "notifications"
+   ]
+  },
+  {
+   "id": "mod:py:apps/orders",
+   "name": "apps/orders/",
+   "kind": "module",
+   "layer": "backend",
+   "group": "mod:py:apps/orders",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/orders/__init__.py",
+    "apps/orders/models.py",
+    "apps/orders/serializers.py",
+    "apps/orders/services.py",
+    "apps/orders/urls.py",
+    "apps/orders/views.py",
+    "config/settings.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "symbol": "apps.orders.models"
+    },
+    {
+     "file": "apps/orders/serializers.py",
+     "symbol": "apps.orders.serializers"
+    },
+    {
+     "file": "apps/orders/services.py",
+     "symbol": "apps.orders.services"
+    },
+    {
+     "file": "apps/orders/urls.py",
+     "symbol": "apps.orders.urls"
+    },
+    {
+     "file": "apps/orders/views.py",
+     "symbol": "apps.orders.views"
+    },
+    {
+     "file": "apps/orders/__init__.py",
+     "symbol": "apps.orders"
+    },
+    {
+     "file": "config/settings.py",
+     "line": 8,
+     "symbol": "INSTALLED_APPS",
+     "detail": "apps.orders"
+    }
+   ],
+   "attrs": {
+    "django_app": "orders",
+    "language": "python",
+    "path": "apps/orders",
+    "roles": {
+     "Models": [
+      "apps/orders/models.py"
+     ],
+     "Schemas": [
+      "apps/orders/serializers.py"
+     ],
+     "Services": [
+      "apps/orders/services.py"
+     ],
+     "Routing": [
+      "apps/orders/urls.py"
+     ],
+     "API": [
+      "apps/orders/views.py"
+     ]
+    }
+   },
+   "keywords": [
+    "apps",
+    "orders"
+   ]
+  },
+  {
+   "id": "mod:py:apps/payments",
+   "name": "apps/payments/",
+   "kind": "module",
+   "layer": "backend",
+   "group": "mod:py:apps/payments",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/payments/__init__.py",
+    "apps/payments/models.py",
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "apps/payments/urls.py",
+    "apps/payments/views.py",
+    "config/settings.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/payments/models.py",
+     "symbol": "apps.payments.models"
+    },
+    {
+     "file": "apps/payments/services.py",
+     "symbol": "apps.payments.services"
+    },
+    {
+     "file": "apps/payments/tasks.py",
+     "symbol": "apps.payments.tasks"
+    },
+    {
+     "file": "apps/payments/urls.py",
+     "symbol": "apps.payments.urls"
+    },
+    {
+     "file": "apps/payments/views.py",
+     "symbol": "apps.payments.views"
+    },
+    {
+     "file": "apps/payments/__init__.py",
+     "symbol": "apps.payments"
+    },
+    {
+     "file": "config/settings.py",
+     "line": 8,
+     "symbol": "INSTALLED_APPS",
+     "detail": "apps.payments"
+    }
+   ],
+   "attrs": {
+    "django_app": "payments",
+    "language": "python",
+    "path": "apps/payments",
+    "roles": {
+     "Models": [
+      "apps/payments/models.py"
+     ],
+     "Services": [
+      "apps/payments/services.py"
+     ],
+     "Tasks": [
+      "apps/payments/tasks.py"
+     ],
+     "Routing": [
+      "apps/payments/urls.py"
+     ],
+     "API": [
+      "apps/payments/views.py"
+     ]
+    }
+   },
+   "keywords": [
+    "apps",
+    "payments"
+   ]
+  },
+  {
+   "id": "mod:py:config",
+   "name": "config/",
+   "kind": "module",
+   "layer": "backend",
+   "group": "mod:py:config",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/__init__.py",
+    "config/celery.py",
+    "config/settings.py",
+    "config/urls.py",
+    "config/wsgi.py"
+   ],
+   "evidence": [
+    {
+     "file": "config/celery.py",
+     "symbol": "config.celery"
+    },
+    {
+     "file": "config/settings.py",
+     "symbol": "config.settings"
+    },
+    {
+     "file": "config/urls.py",
+     "symbol": "config.urls"
+    },
+    {
+     "file": "config/wsgi.py",
+     "symbol": "config.wsgi"
+    },
+    {
+     "file": "config/__init__.py",
+     "symbol": "config"
+    }
+   ],
+   "attrs": {
+    "language": "python",
+    "path": "config",
+    "roles": {
+     "Config": [
+      "config/celery.py",
+      "config/settings.py",
+      "config/wsgi.py"
+     ],
+     "Routing": [
+      "config/urls.py"
+     ]
+    }
+   },
+   "keywords": [
+    "config"
+   ]
+  },
+  {
+   "id": "model:accounts.Address",
+   "name": "Address",
+   "kind": "model",
+   "layer": "data",
+   "group": "mod:py:apps/accounts",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/accounts/models.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/accounts/models.py",
+     "line": 10,
+     "symbol": "Address",
+     "detail": "Django model"
+    }
+   ],
+   "attrs": {
+    "app_label": "accounts",
+    "class": "Address",
+    "fields": [
+     {
+      "name": "id",
+      "type": "AutoField",
+      "pk": true,
+      "implicit": true
+     },
+     {
+      "name": "user",
+      "type": "ForeignKey",
+      "line": 11,
+      "target": "User"
+     },
+     {
+      "name": "line1",
+      "type": "CharField",
+      "line": 12
+     },
+     {
+      "name": "city",
+      "type": "CharField",
+      "line": 13
+     },
+     {
+      "name": "postcode",
+      "type": "CharField",
+      "line": 14
+     }
+    ],
+    "module": "apps.accounts.models",
+    "orm": "Django",
+    "table": null
+   },
+   "keywords": [
+    "accounts",
+    "address",
+    "city",
+    "id",
+    "line1",
+    "model",
+    "postcode",
+    "table",
+    "user"
+   ]
+  },
+  {
+   "id": "model:accounts.User",
+   "name": "User",
+   "kind": "model",
+   "layer": "data",
+   "group": "mod:py:apps/accounts",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/accounts/models.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/accounts/models.py",
+     "line": 5,
+     "symbol": "User",
+     "detail": "Django model"
+    }
+   ],
+   "attrs": {
+    "app_label": "accounts",
+    "class": "User",
+    "fields": [
+     {
+      "name": "id",
+      "type": "AutoField",
+      "pk": true,
+      "implicit": true
+     },
+     {
+      "name": "phone",
+      "type": "CharField",
+      "line": 6
+     },
+     {
+      "name": "marketing_opt_in",
+      "type": "BooleanField",
+      "line": 7
+     }
+    ],
+    "module": "apps.accounts.models",
+    "orm": "Django",
+    "table": null
+   },
+   "keywords": [
+    "accounts",
+    "id",
+    "marketing_opt_in",
+    "model",
+    "phone",
+    "table",
+    "user"
+   ]
+  },
+  {
+   "id": "model:orders.Order",
+   "name": "Order",
+   "kind": "model",
+   "layer": "data",
+   "group": "mod:py:apps/orders",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/orders/models.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "line": 19,
+     "symbol": "Order",
+     "detail": "Django model"
+    }
+   ],
+   "attrs": {
+    "app_label": "orders",
+    "class": "Order",
+    "fields": [
+     {
+      "name": "id",
+      "type": "AutoField",
+      "pk": true,
+      "implicit": true
+     },
+     {
+      "name": "created_at",
+      "type": "DateTimeField",
+      "line": 6
+     },
+     {
+      "name": "updated_at",
+      "type": "DateTimeField",
+      "line": 7
+     },
+     {
+      "name": "customer",
+      "type": "ForeignKey",
+      "line": 21,
+      "target": "settings.AUTH_USER_MODEL"
+     },
+     {
+      "name": "shipping_address",
+      "type": "ForeignKey",
+      "line": 22,
+      "target": "accounts.Address"
+     },
+     {
+      "name": "status",
+      "type": "CharField",
+      "line": 23
+     },
+     {
+      "name": "total_cents",
+      "type": "PositiveIntegerField",
+      "line": 24
+     }
+    ],
+    "module": "apps.orders.models",
+    "orm": "Django",
+    "table": null
+   },
+   "keywords": [
+    "created_at",
+    "customer",
+    "id",
+    "model",
+    "order",
+    "orders",
+    "shipping_address",
+    "status",
+    "table",
+    "total_cents",
+    "updated_at"
+   ]
+  },
+  {
+   "id": "model:orders.OrderItem",
+   "name": "OrderItem",
+   "kind": "model",
+   "layer": "data",
+   "group": "mod:py:apps/orders",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/orders/models.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "line": 27,
+     "symbol": "OrderItem",
+     "detail": "Django model"
+    }
+   ],
+   "attrs": {
+    "app_label": "orders",
+    "class": "OrderItem",
+    "fields": [
+     {
+      "name": "id",
+      "type": "AutoField",
+      "pk": true,
+      "implicit": true
+     },
+     {
+      "name": "order",
+      "type": "ForeignKey",
+      "line": 28,
+      "target": "Order"
+     },
+     {
+      "name": "product",
+      "type": "ForeignKey",
+      "line": 29,
+      "target": "Product"
+     },
+     {
+      "name": "quantity",
+      "type": "PositiveIntegerField",
+      "line": 30
+     }
+    ],
+    "module": "apps.orders.models",
+    "orm": "Django",
+    "table": null
+   },
+   "keywords": [
+    "id",
+    "model",
+    "order",
+    "orderitem",
+    "orders",
+    "product",
+    "quantity",
+    "table"
+   ]
+  },
+  {
+   "id": "model:orders.Product",
+   "name": "Product",
+   "kind": "model",
+   "layer": "data",
+   "group": "mod:py:apps/orders",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/orders/models.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "line": 13,
+     "symbol": "Product",
+     "detail": "Django model"
+    }
+   ],
+   "attrs": {
+    "app_label": "orders",
+    "class": "Product",
+    "fields": [
+     {
+      "name": "id",
+      "type": "AutoField",
+      "pk": true,
+      "implicit": true
+     },
+     {
+      "name": "created_at",
+      "type": "DateTimeField",
+      "line": 6
+     },
+     {
+      "name": "updated_at",
+      "type": "DateTimeField",
+      "line": 7
+     },
+     {
+      "name": "sku",
+      "type": "CharField",
+      "line": 14,
+      "unique": true
+     },
+     {
+      "name": "name",
+      "type": "CharField",
+      "line": 15
+     },
+     {
+      "name": "price_cents",
+      "type": "PositiveIntegerField",
+      "line": 16
+     }
+    ],
+    "module": "apps.orders.models",
+    "orm": "Django",
+    "table": null
+   },
+   "keywords": [
+    "created_at",
+    "id",
+    "model",
+    "name",
+    "orders",
+    "price_cents",
+    "product",
+    "sku",
+    "table",
+    "updated_at"
+   ]
+  },
+  {
+   "id": "model:payments.Payment",
+   "name": "Payment",
+   "kind": "model",
+   "layer": "data",
+   "group": "mod:py:apps/payments",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/payments/models.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/payments/models.py",
+     "line": 6,
+     "symbol": "Payment",
+     "detail": "Django model"
+    }
+   ],
+   "attrs": {
+    "app_label": "payments",
+    "class": "Payment",
+    "fields": [
+     {
+      "name": "id",
+      "type": "AutoField",
+      "pk": true,
+      "implicit": true
+     },
+     {
+      "name": "order",
+      "type": "OneToOneField",
+      "line": 7,
+      "target": "Order"
+     },
+     {
+      "name": "stripe_payment_intent",
+      "type": "CharField",
+      "line": 8
+     },
+     {
+      "name": "status",
+      "type": "CharField",
+      "line": 9
+     },
+     {
+      "name": "attempts",
+      "type": "PositiveSmallIntegerField",
+      "line": 10
+     },
+     {
+      "name": "last_error",
+      "type": "TextField",
+      "line": 11
+     }
+    ],
+    "module": "apps.payments.models",
+    "orm": "Django",
+    "table": null
+   },
+   "keywords": [
+    "attempts",
+    "id",
+    "last_error",
+    "model",
+    "order",
+    "payment",
+    "payments",
+    "status",
+    "stripe_payment_intent",
+    "table"
+   ]
+  },
+  {
+   "id": "queue:redis",
+   "name": "Redis (Celery broker)",
+   "kind": "queue",
+   "layer": "data",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/settings.py",
+    "docker-compose.yml"
+   ],
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 50,
+     "symbol": "CELERY_BROKER_URL",
+     "detail": "redis://redis:6379/0"
+    },
+    {
+     "file": "docker-compose.yml",
+     "line": 35,
+     "symbol": "redis",
+     "detail": "image redis:7-alpine"
+    }
+   ],
+   "attrs": {
+    "technology": "Redis",
+    "url_scheme": "redis"
+   },
+   "keywords": [
+    "broker",
+    "celery",
+    "queue",
+    "redis"
+   ]
+  },
+  {
+   "id": "route:django:/admin/",
+   "name": "ANY /admin/",
+   "kind": "route",
+   "layer": "backend",
+   "group": "mod:py:config",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/urls.py"
+   ],
+   "evidence": [
+    {
+     "file": "config/urls.py",
+     "line": 6,
+     "symbol": "django.contrib.admin",
+     "detail": "URL pattern"
+    }
+   ],
+   "attrs": {
+    "auth_endpoint": null,
+    "framework": "Django",
+    "handler": "Django admin site",
+    "handler_file": null,
+    "methods": [
+     "ANY"
+    ],
+    "path": "/admin/",
+    "url_name": "admin",
+    "viewset": false
+   },
+   "keywords": [
+    "admin",
+    "api",
+    "django admin site",
+    "endpoint",
+    "route"
+   ]
+  },
+  {
+   "id": "route:django:/api/accounts/me/",
+   "name": "GET,PATCH /api/accounts/me/",
+   "kind": "route",
+   "layer": "backend",
+   "group": "mod:py:apps/accounts",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/accounts/urls.py",
+    "apps/accounts/views.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/accounts/urls.py",
+     "line": 6,
+     "symbol": "MeView",
+     "detail": "URL pattern"
+    },
+    {
+     "file": "apps/accounts/views.py",
+     "symbol": "MeView",
+     "detail": "view"
+    }
+   ],
+   "attrs": {
+    "auth_endpoint": null,
+    "call_chain": [
+     "apps/accounts/views.py:MeView"
+    ],
+    "framework": "Django",
+    "handler": "MeView",
+    "handler_file": "apps/accounts/views.py",
+    "methods": [
+     "GET",
+     "PATCH"
+    ],
+    "path": "/api/accounts/me/",
+    "traced": true,
+    "url_name": "me",
+    "viewset": false
+   },
+   "keywords": [
+    "accounts",
+    "api",
+    "endpoint",
+    "me",
+    "meview",
+    "route"
+   ]
+  },
+  {
+   "id": "route:django:/api/auth/token/",
+   "name": "POST /api/auth/token/",
+   "kind": "route",
+   "layer": "backend",
+   "group": "mod:py:config",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/urls.py"
+   ],
+   "evidence": [
+    {
+     "file": "config/urls.py",
+     "line": 7,
+     "symbol": "TokenObtainPairView",
+     "detail": "URL pattern"
+    }
+   ],
+   "attrs": {
+    "auth_endpoint": "obtain JWT pair",
+    "framework": "Django",
+    "handler": "TokenObtainPairView",
+    "handler_file": null,
+    "methods": [
+     "POST"
+    ],
+    "path": "/api/auth/token/",
+    "url_name": "token_obtain_pair",
+    "viewset": false
+   },
+   "keywords": [
+    "api",
+    "auth",
+    "endpoint",
+    "route",
+    "token",
+    "tokenobtainpairview"
+   ]
+  },
+  {
+   "id": "route:django:/api/auth/token/refresh/",
+   "name": "POST /api/auth/token/refresh/",
+   "kind": "route",
+   "layer": "backend",
+   "group": "mod:py:config",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/urls.py"
+   ],
+   "evidence": [
+    {
+     "file": "config/urls.py",
+     "line": 8,
+     "symbol": "TokenRefreshView",
+     "detail": "URL pattern"
+    }
+   ],
+   "attrs": {
+    "auth_endpoint": "refresh JWT",
+    "framework": "Django",
+    "handler": "TokenRefreshView",
+    "handler_file": null,
+    "methods": [
+     "POST"
+    ],
+    "path": "/api/auth/token/refresh/",
+    "url_name": "token_refresh",
+    "viewset": false
+   },
+   "keywords": [
+    "api",
+    "auth",
+    "endpoint",
+    "refresh",
+    "route",
+    "token",
+    "tokenrefreshview"
+   ]
+  },
+  {
+   "id": "route:django:/api/orders/checkout/",
+   "name": "POST /api/orders/checkout/",
+   "kind": "route",
+   "layer": "backend",
+   "group": "mod:py:apps/orders",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/orders/urls.py",
+    "apps/orders/views.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/orders/urls.py",
+     "line": 10,
+     "symbol": "views.checkout",
+     "detail": "URL pattern"
+    },
+    {
+     "file": "apps/orders/views.py",
+     "symbol": "checkout",
+     "detail": "view"
+    }
+   ],
+   "attrs": {
+    "auth_endpoint": null,
+    "call_chain": [
+     "apps/orders/views.py:checkout",
+     "apps/orders/services.py:place_order",
+     "apps/payments/services.py:start_payment",
+     "apps/orders/serializers.py:OrderSerializer"
+    ],
+    "framework": "Django",
+    "handler": "checkout",
+    "handler_file": "apps/orders/views.py",
+    "methods": [
+     "POST"
+    ],
+    "path": "/api/orders/checkout/",
+    "traced": true,
+    "url_name": "checkout",
+    "viewset": false
+   },
+   "keywords": [
+    "api",
+    "checkout",
+    "endpoint",
+    "orders",
+    "route"
+   ]
+  },
+  {
+   "id": "route:django:/api/orders/orders/",
+   "name": "GET,POST,PUT,PATCH,DELETE /api/orders/orders/",
+   "kind": "route",
+   "layer": "backend",
+   "group": "mod:py:apps/orders",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/orders/urls.py",
+    "apps/orders/views.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/orders/urls.py",
+     "line": 7,
+     "symbol": "views.OrderViewSet",
+     "detail": "URL pattern"
+    },
+    {
+     "file": "apps/orders/views.py",
+     "symbol": "OrderViewSet",
+     "detail": "view"
+    }
+   ],
+   "attrs": {
+    "auth_endpoint": null,
+    "call_chain": [
+     "apps/orders/views.py:OrderViewSet"
+    ],
+    "framework": "Django",
+    "handler": "OrderViewSet",
+    "handler_file": "apps/orders/views.py",
+    "methods": [
+     "GET",
+     "POST",
+     "PUT",
+     "PATCH",
+     "DELETE"
+    ],
+    "path": "/api/orders/orders/",
+    "traced": true,
+    "url_name": null,
+    "viewset": true
+   },
+   "keywords": [
+    "api",
+    "endpoint",
+    "orders",
+    "orderviewset",
+    "route"
+   ]
+  },
+  {
+   "id": "route:django:/api/payments/webhooks/stripe/",
+   "name": "POST /api/payments/webhooks/stripe/",
+   "kind": "route",
+   "layer": "backend",
+   "group": "mod:py:apps/payments",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/payments/urls.py",
+    "apps/payments/views.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/payments/urls.py",
+     "line": 6,
+     "symbol": "stripe_webhook",
+     "detail": "URL pattern"
+    },
+    {
+     "file": "apps/payments/views.py",
+     "symbol": "stripe_webhook",
+     "detail": "view"
+    }
+   ],
+   "attrs": {
+    "auth_endpoint": null,
+    "call_chain": [
+     "apps/payments/views.py:stripe_webhook"
+    ],
+    "framework": "Django",
+    "handler": "stripe_webhook",
+    "handler_file": "apps/payments/views.py",
+    "methods": [
+     "POST"
+    ],
+    "path": "/api/payments/webhooks/stripe/",
+    "traced": true,
+    "url_name": "stripe-webhook",
+    "viewset": false
+   },
+   "keywords": [
+    "api",
+    "endpoint",
+    "payments",
+    "route",
+    "stripe",
+    "stripe_webhook",
+    "webhooks"
+   ]
+  },
+  {
+   "id": "scheduler:celery-beat",
+   "name": "Celery beat scheduler",
+   "kind": "scheduler",
+   "layer": "backend",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/settings.py"
+   ],
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 51,
+     "symbol": "CELERY_BEAT_SCHEDULE"
+    }
+   ],
+   "attrs": {},
+   "keywords": [
+    "beat",
+    "celery",
+    "cron",
+    "periodic",
+    "schedule",
+    "scheduler"
+   ]
+  },
+  {
+   "id": "task:apps.notifications.tasks.send_receipt_email",
+   "name": "send_receipt_email",
+   "kind": "task",
+   "layer": "backend",
+   "group": "mod:py:apps/notifications",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/notifications/tasks.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/notifications/tasks.py",
+     "line": 9,
+     "symbol": "send_receipt_email",
+     "detail": "@shared_task"
+    }
+   ],
+   "attrs": {
+    "calls_retry": false,
+    "framework": "Celery",
+    "module": "apps.notifications.tasks",
+    "options": {
+     "max_retries": 3
+    },
+    "retries": true,
+    "task_name": "apps.notifications.tasks.send_receipt_email"
+   },
+   "keywords": [
+    "background",
+    "backoff",
+    "celery",
+    "email",
+    "job",
+    "receipt",
+    "retries",
+    "retry",
+    "send",
+    "task"
+   ]
+  },
+  {
+   "id": "task:apps.payments.tasks.charge_payment",
+   "name": "charge_payment",
+   "kind": "task",
+   "layer": "backend",
+   "group": "mod:py:apps/payments",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/payments/tasks.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 11,
+     "symbol": "charge_payment",
+     "detail": "@shared_task"
+    }
+   ],
+   "attrs": {
+    "calls_retry": false,
+    "framework": "Celery",
+    "module": "apps.payments.tasks",
+    "options": {
+     "bind": true,
+     "autoretry_for": "<expr>",
+     "retry_backoff": true,
+     "max_retries": 5
+    },
+    "retries": true,
+    "task_name": "apps.payments.tasks.charge_payment"
+   },
+   "keywords": [
+    "background",
+    "backoff",
+    "celery",
+    "charge",
+    "job",
+    "payment",
+    "retries",
+    "retry",
+    "task"
+   ]
+  },
+  {
+   "id": "task:apps.payments.tasks.retry_failed_payments",
+   "name": "retry_failed_payments",
+   "kind": "task",
+   "layer": "backend",
+   "group": "mod:py:apps/payments",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "apps/payments/tasks.py"
+   ],
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 25,
+     "symbol": "retry_failed_payments",
+     "detail": "@shared_task"
+    }
+   ],
+   "attrs": {
+    "calls_retry": false,
+    "framework": "Celery",
+    "module": "apps.payments.tasks",
+    "options": {},
+    "retries": false,
+    "schedule": "900.0",
+    "task_name": "apps.payments.tasks.retry_failed_payments"
+   },
+   "keywords": [
+    "background",
+    "celery",
+    "failed",
+    "job",
+    "payments",
+    "periodic",
+    "retry",
+    "scheduled",
+    "task"
+   ]
+  },
+  {
+   "id": "tests:python",
+   "name": "Python tests (pytest)",
+   "kind": "tests",
+   "layer": "quality",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "tests/__init__.py",
+    "tests/test_orders.py"
+   ],
+   "evidence": [
+    {
+     "file": "tests/__init__.py"
+    },
+    {
+     "file": "tests/test_orders.py"
+    }
+   ],
+   "attrs": {
+    "count": 2,
+    "framework": "pytest"
+   },
+   "keywords": [
+    "pytest",
+    "testing",
+    "tests"
+   ]
+  },
+  {
+   "id": "worker:celery",
+   "name": "Celery worker",
+   "kind": "worker",
+   "layer": "backend",
+   "group": null,
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "files": [
+    "config/celery.py"
+   ],
+   "evidence": [
+    {
+     "file": "config/celery.py",
+     "line": 7,
+     "symbol": "Celery",
+     "detail": "Celery application"
+    }
+   ],
+   "attrs": {
+    "framework": "Celery"
+   },
+   "keywords": [
+    "async",
+    "background",
+    "celery",
+    "jobs",
+    "queue",
+    "tasks",
+    "worker"
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "source": "app:django",
+   "target": "auth:django-session",
+   "kind": "authenticates_with",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 8,
+     "symbol": "INSTALLED_APPS",
+     "detail": "django.contrib.auth"
+    }
+   ]
+  },
+  {
+   "source": "app:django",
+   "target": "auth:jwt",
+   "kind": "authenticates_with",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 43,
+     "symbol": "REST_FRAMEWORK",
+     "detail": "rest_framework_simplejwt.authentication.JWTAuthentication"
+    }
+   ]
+  },
+  {
+   "source": "app:django",
+   "target": "db:postgresql",
+   "kind": "reads_writes",
+   "label": "Django ORM",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 32,
+     "symbol": "DATABASES",
+     "detail": "ENGINE django.db.backends.postgresql"
+    }
+   ]
+  },
+  {
+   "source": "app:django",
+   "target": "route:django:/admin/",
+   "kind": "exposes",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/urls.py",
+     "line": 6
+    }
+   ]
+  },
+  {
+   "source": "app:django",
+   "target": "route:django:/api/accounts/me/",
+   "kind": "exposes",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/accounts/urls.py",
+     "line": 6
+    }
+   ]
+  },
+  {
+   "source": "app:django",
+   "target": "route:django:/api/auth/token/",
+   "kind": "exposes",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/urls.py",
+     "line": 7
+    }
+   ]
+  },
+  {
+   "source": "app:django",
+   "target": "route:django:/api/auth/token/refresh/",
+   "kind": "exposes",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/urls.py",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "source": "app:django",
+   "target": "route:django:/api/orders/checkout/",
+   "kind": "exposes",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/urls.py",
+     "line": 10
+    }
+   ]
+  },
+  {
+   "source": "app:django",
+   "target": "route:django:/api/orders/orders/",
+   "kind": "exposes",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/urls.py",
+     "line": 7
+    }
+   ]
+  },
+  {
+   "source": "app:django",
+   "target": "route:django:/api/payments/webhooks/stripe/",
+   "kind": "exposes",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/urls.py",
+     "line": 6
+    }
+   ]
+  },
+  {
+   "source": "auth:django-session",
+   "target": "model:accounts.User",
+   "kind": "authenticates",
+   "label": "user model",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 30,
+     "symbol": "AUTH_USER_MODEL",
+     "detail": "accounts.User"
+    }
+   ]
+  },
+  {
+   "source": "auth:jwt",
+   "target": "model:accounts.User",
+   "kind": "authenticates",
+   "label": "user model",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 30,
+     "symbol": "AUTH_USER_MODEL",
+     "detail": "accounts.User"
+    }
+   ]
+  },
+  {
+   "source": "auth:jwt",
+   "target": "route:django:/api/auth/token/",
+   "kind": "endpoint",
+   "label": "obtain JWT pair",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/urls.py",
+     "line": 7,
+     "symbol": "TokenObtainPairView",
+     "detail": "URL pattern"
+    }
+   ]
+  },
+  {
+   "source": "auth:jwt",
+   "target": "route:django:/api/auth/token/refresh/",
+   "kind": "endpoint",
+   "label": "refresh JWT",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/urls.py",
+     "line": 8,
+     "symbol": "TokenRefreshView",
+     "detail": "URL pattern"
+    }
+   ]
+  },
+  {
+   "source": "ci:github-workflows-ci-yml",
+   "target": "tests:python",
+   "kind": "runs",
+   "label": "tests",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": ".github/workflows/ci.yml",
+     "symbol": "CI"
+    }
+   ]
+  },
+  {
+   "source": "container:beat",
+   "target": "container:redis",
+   "kind": "depends_on",
+   "label": "depends_on",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 12,
+     "symbol": "beat",
+     "detail": "depends_on redis"
+    }
+   ]
+  },
+  {
+   "source": "container:beat",
+   "target": "scheduler:celery-beat",
+   "kind": "runs",
+   "label": "celery beat",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 22,
+     "symbol": "beat",
+     "detail": "compose service (build: )"
+    }
+   ]
+  },
+  {
+   "source": "container:db",
+   "target": "db:postgresql",
+   "kind": "provides",
+   "label": "PostgreSQL",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 27,
+     "symbol": "db",
+     "detail": "image postgres:16"
+    }
+   ]
+  },
+  {
+   "source": "container:redis",
+   "target": "queue:redis",
+   "kind": "provides",
+   "label": "Redis",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 35,
+     "symbol": "redis",
+     "detail": "image redis:7-alpine"
+    }
+   ]
+  },
+  {
+   "source": "container:web",
+   "target": "app:django",
+   "kind": "runs",
+   "label": "gunicorn config.wsgi:application --bind 0.0.0.0:8000",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 2,
+     "symbol": "web",
+     "detail": "compose service (build: )"
+    }
+   ]
+  },
+  {
+   "source": "container:web",
+   "target": "container:db",
+   "kind": "connects_to",
+   "label": "POSTGRES_HOST",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 8,
+     "symbol": "web",
+     "detail": "env POSTGRES_HOST -> db"
+    }
+   ]
+  },
+  {
+   "source": "container:web",
+   "target": "container:db",
+   "kind": "depends_on",
+   "label": "depends_on",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 11,
+     "symbol": "web",
+     "detail": "depends_on db"
+    }
+   ]
+  },
+  {
+   "source": "container:web",
+   "target": "container:redis",
+   "kind": "connects_to",
+   "label": "CELERY_BROKER_URL",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 9,
+     "symbol": "web",
+     "detail": "env CELERY_BROKER_URL -> redis"
+    }
+   ]
+  },
+  {
+   "source": "container:web",
+   "target": "container:redis",
+   "kind": "depends_on",
+   "label": "depends_on",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 12,
+     "symbol": "web",
+     "detail": "depends_on redis"
+    }
+   ]
+  },
+  {
+   "source": "container:worker",
+   "target": "container:db",
+   "kind": "connects_to",
+   "label": "POSTGRES_HOST",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 8,
+     "symbol": "worker",
+     "detail": "env POSTGRES_HOST -> db"
+    }
+   ]
+  },
+  {
+   "source": "container:worker",
+   "target": "container:db",
+   "kind": "depends_on",
+   "label": "depends_on",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 11,
+     "symbol": "worker",
+     "detail": "depends_on db"
+    }
+   ]
+  },
+  {
+   "source": "container:worker",
+   "target": "container:redis",
+   "kind": "connects_to",
+   "label": "CELERY_BROKER_URL",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 9,
+     "symbol": "worker",
+     "detail": "env CELERY_BROKER_URL -> redis"
+    }
+   ]
+  },
+  {
+   "source": "container:worker",
+   "target": "container:redis",
+   "kind": "depends_on",
+   "label": "depends_on",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 12,
+     "symbol": "worker",
+     "detail": "depends_on redis"
+    }
+   ]
+  },
+  {
+   "source": "container:worker",
+   "target": "worker:celery",
+   "kind": "runs",
+   "label": "celery worker",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "docker-compose.yml",
+     "line": 13,
+     "symbol": "worker",
+     "detail": "compose service (build: )"
+    }
+   ]
+  },
+  {
+   "source": "decision:docs-adr-0001-celery-for-payment-retries-md",
+   "target": "ext:stripe",
+   "kind": "concerns",
+   "label": "",
+   "verification": "INFERRED",
+   "confidence": 0.6,
+   "evidence": [
+    {
+     "file": "docs/adr/0001-celery-for-payment-retries.md",
+     "line": 7,
+     "symbol": "Stripe",
+     "detail": "mentioned in decision record"
+    }
+   ]
+  },
+  {
+   "source": "decision:docs-adr-0001-celery-for-payment-retries-md",
+   "target": "mod:py:apps/payments",
+   "kind": "concerns",
+   "label": "",
+   "verification": "INFERRED",
+   "confidence": 0.6,
+   "evidence": [
+    {
+     "file": "docs/adr/0001-celery-for-payment-retries.md",
+     "line": 7,
+     "symbol": "apps/payments",
+     "detail": "mentioned in decision record"
+    }
+   ]
+  },
+  {
+   "source": "decision:docs-adr-0001-celery-for-payment-retries-md",
+   "target": "task:apps.payments.tasks.charge_payment",
+   "kind": "concerns",
+   "label": "",
+   "verification": "INFERRED",
+   "confidence": 0.6,
+   "evidence": [
+    {
+     "file": "docs/adr/0001-celery-for-payment-retries.md",
+     "line": 11,
+     "symbol": "charge_payment",
+     "detail": "mentioned in decision record"
+    }
+   ]
+  },
+  {
+   "source": "decision:docs-adr-0001-celery-for-payment-retries-md",
+   "target": "task:apps.payments.tasks.retry_failed_payments",
+   "kind": "concerns",
+   "label": "",
+   "verification": "INFERRED",
+   "confidence": 0.6,
+   "evidence": [
+    {
+     "file": "docs/adr/0001-celery-for-payment-retries.md",
+     "line": 12,
+     "symbol": "retry_failed_payments",
+     "detail": "mentioned in decision record"
+    }
+   ]
+  },
+  {
+   "source": "mod:py:apps/accounts",
+   "target": "model:accounts.User",
+   "kind": "uses",
+   "label": "uses model",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/accounts/serializers.py",
+     "symbol": "User",
+     "detail": "imports apps.accounts.models.User"
+    },
+    {
+     "file": "apps/accounts/views.py",
+     "symbol": "User",
+     "detail": "imports apps.accounts.models.User"
+    }
+   ],
+   "attrs": {
+    "count": 2
+   }
+  },
+  {
+   "source": "mod:py:apps/notifications",
+   "target": "ext:sendgrid",
+   "kind": "calls",
+   "label": "SDK",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/notifications/tasks.py",
+     "line": 2,
+     "detail": "import sendgrid"
+    },
+    {
+     "file": "apps/notifications/tasks.py",
+     "line": 3,
+     "detail": "import sendgrid.helpers.mail"
+    }
+   ],
+   "attrs": {
+    "count": 2
+   }
+  },
+  {
+   "source": "mod:py:apps/notifications",
+   "target": "mod:py:apps/orders",
+   "kind": "imports",
+   "label": "imports",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/notifications/tasks.py",
+     "line": 5,
+     "symbol": "from apps.orders.models import Order"
+    }
+   ],
+   "attrs": {
+    "count": 1
+   }
+  },
+  {
+   "source": "mod:py:apps/notifications",
+   "target": "model:orders.Order",
+   "kind": "uses",
+   "label": "uses model",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/notifications/tasks.py",
+     "symbol": "Order",
+     "detail": "imports apps.orders.models.Order"
+    }
+   ]
+  },
+  {
+   "source": "mod:py:apps/orders",
+   "target": "mod:py:apps/payments",
+   "kind": "imports",
+   "label": "imports",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/services.py",
+     "line": 3,
+     "symbol": "from apps.payments.services import start_payment"
+    }
+   ],
+   "attrs": {
+    "count": 1
+   }
+  },
+  {
+   "source": "mod:py:apps/orders",
+   "target": "model:orders.Order",
+   "kind": "uses",
+   "label": "uses model",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/serializers.py",
+     "symbol": "Order",
+     "detail": "imports apps.orders.models.Order"
+    },
+    {
+     "file": "apps/orders/services.py",
+     "symbol": "Order",
+     "detail": "imports apps.orders.models.Order"
+    },
+    {
+     "file": "apps/orders/views.py",
+     "symbol": "Order",
+     "detail": "imports apps.orders.models.Order"
+    }
+   ],
+   "attrs": {
+    "count": 3
+   }
+  },
+  {
+   "source": "mod:py:apps/orders",
+   "target": "model:orders.OrderItem",
+   "kind": "uses",
+   "label": "uses model",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/services.py",
+     "symbol": "OrderItem",
+     "detail": "imports apps.orders.models.OrderItem"
+    }
+   ]
+  },
+  {
+   "source": "mod:py:apps/orders",
+   "target": "model:orders.Product",
+   "kind": "uses",
+   "label": "uses model",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/services.py",
+     "symbol": "Product",
+     "detail": "imports apps.orders.models.Product"
+    }
+   ]
+  },
+  {
+   "source": "mod:py:apps/payments",
+   "target": "ext:stripe",
+   "kind": "calls",
+   "label": "SDK",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/services.py",
+     "line": 1,
+     "detail": "import stripe"
+    },
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 1,
+     "detail": "import stripe"
+    },
+    {
+     "file": "apps/payments/views.py",
+     "line": 1,
+     "detail": "import stripe"
+    }
+   ],
+   "attrs": {
+    "count": 3
+   }
+  },
+  {
+   "source": "mod:py:apps/payments",
+   "target": "mod:py:apps/notifications",
+   "kind": "imports",
+   "label": "imports",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 4,
+     "symbol": "from apps.notifications.tasks import send_receipt_email"
+    }
+   ],
+   "attrs": {
+    "count": 1
+   }
+  },
+  {
+   "source": "mod:py:apps/payments",
+   "target": "mod:py:apps/orders",
+   "kind": "imports",
+   "label": "imports",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/models.py",
+     "line": 3,
+     "symbol": "from apps.orders.models import Order"
+    }
+   ],
+   "attrs": {
+    "count": 1
+   }
+  },
+  {
+   "source": "mod:py:apps/payments",
+   "target": "model:orders.Order",
+   "kind": "uses",
+   "label": "uses model",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/models.py",
+     "symbol": "Order",
+     "detail": "imports apps.orders.models.Order"
+    }
+   ]
+  },
+  {
+   "source": "mod:py:apps/payments",
+   "target": "model:payments.Payment",
+   "kind": "uses",
+   "label": "uses model",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/services.py",
+     "symbol": "Payment",
+     "detail": "imports apps.payments.models.Payment"
+    },
+    {
+     "file": "apps/payments/tasks.py",
+     "symbol": "Payment",
+     "detail": "imports apps.payments.models.Payment"
+    },
+    {
+     "file": "apps/payments/views.py",
+     "symbol": "Payment",
+     "detail": "imports apps.payments.models.Payment"
+    }
+   ],
+   "attrs": {
+    "count": 3
+   }
+  },
+  {
+   "source": "mod:py:apps/payments",
+   "target": "queue:redis",
+   "kind": "publishes",
+   "label": "task message",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/services.py",
+     "line": 11,
+     "symbol": "delay",
+     "detail": "charge_payment.delay()"
+    }
+   ]
+  },
+  {
+   "source": "mod:py:apps/payments",
+   "target": "task:apps.payments.tasks.charge_payment",
+   "kind": "enqueues",
+   "label": "delay",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/services.py",
+     "line": 11,
+     "symbol": "delay",
+     "detail": "charge_payment.delay()"
+    }
+   ]
+  },
+  {
+   "source": "model:accounts.Address",
+   "target": "db:postgresql",
+   "kind": "stored_in",
+   "label": "table",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/accounts/models.py",
+     "line": 10,
+     "symbol": "Address",
+     "detail": "Django model"
+    }
+   ]
+  },
+  {
+   "source": "model:accounts.Address",
+   "target": "model:accounts.User",
+   "kind": "foreign_key",
+   "label": "user",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/accounts/models.py",
+     "line": 11,
+     "symbol": "Address.user",
+     "detail": "ForeignKey"
+    }
+   ],
+   "attrs": {
+    "cardinality": "many-to-one",
+    "field": "user"
+   }
+  },
+  {
+   "source": "model:accounts.User",
+   "target": "db:postgresql",
+   "kind": "stored_in",
+   "label": "table",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/accounts/models.py",
+     "line": 5,
+     "symbol": "User",
+     "detail": "Django model"
+    }
+   ]
+  },
+  {
+   "source": "model:orders.Order",
+   "target": "db:postgresql",
+   "kind": "stored_in",
+   "label": "table",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "line": 19,
+     "symbol": "Order",
+     "detail": "Django model"
+    }
+   ]
+  },
+  {
+   "source": "model:orders.Order",
+   "target": "model:accounts.Address",
+   "kind": "foreign_key",
+   "label": "shipping_address",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "line": 22,
+     "symbol": "Order.shipping_address",
+     "detail": "ForeignKey"
+    }
+   ],
+   "attrs": {
+    "cardinality": "many-to-one",
+    "field": "shipping_address"
+   }
+  },
+  {
+   "source": "model:orders.Order",
+   "target": "model:accounts.User",
+   "kind": "foreign_key",
+   "label": "customer",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "line": 21,
+     "symbol": "Order.customer",
+     "detail": "ForeignKey"
+    }
+   ],
+   "attrs": {
+    "cardinality": "many-to-one",
+    "field": "customer"
+   }
+  },
+  {
+   "source": "model:orders.OrderItem",
+   "target": "db:postgresql",
+   "kind": "stored_in",
+   "label": "table",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "line": 27,
+     "symbol": "OrderItem",
+     "detail": "Django model"
+    }
+   ]
+  },
+  {
+   "source": "model:orders.OrderItem",
+   "target": "model:orders.Order",
+   "kind": "foreign_key",
+   "label": "order",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "line": 28,
+     "symbol": "OrderItem.order",
+     "detail": "ForeignKey"
+    }
+   ],
+   "attrs": {
+    "cardinality": "many-to-one",
+    "field": "order"
+   }
+  },
+  {
+   "source": "model:orders.OrderItem",
+   "target": "model:orders.Product",
+   "kind": "foreign_key",
+   "label": "product",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "line": 29,
+     "symbol": "OrderItem.product",
+     "detail": "ForeignKey"
+    }
+   ],
+   "attrs": {
+    "cardinality": "many-to-one",
+    "field": "product"
+   }
+  },
+  {
+   "source": "model:orders.Product",
+   "target": "db:postgresql",
+   "kind": "stored_in",
+   "label": "table",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/models.py",
+     "line": 13,
+     "symbol": "Product",
+     "detail": "Django model"
+    }
+   ]
+  },
+  {
+   "source": "model:payments.Payment",
+   "target": "db:postgresql",
+   "kind": "stored_in",
+   "label": "table",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/models.py",
+     "line": 6,
+     "symbol": "Payment",
+     "detail": "Django model"
+    }
+   ]
+  },
+  {
+   "source": "model:payments.Payment",
+   "target": "model:orders.Order",
+   "kind": "one_to_one",
+   "label": "order",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/models.py",
+     "line": 7,
+     "symbol": "Payment.order",
+     "detail": "OneToOneField"
+    }
+   ],
+   "attrs": {
+    "cardinality": "one-to-one",
+    "field": "order"
+   }
+  },
+  {
+   "source": "route:django:/api/accounts/me/",
+   "target": "mod:py:apps/accounts",
+   "kind": "handled_by",
+   "label": "MeView",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/accounts/urls.py",
+     "line": 6,
+     "symbol": "MeView"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/accounts/me/",
+   "target": "model:accounts.User",
+   "kind": "uses",
+   "label": "reads/writes",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/accounts/views.py",
+     "line": 18,
+     "symbol": "User.objects",
+     "detail": "referenced in MeView()"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/orders/checkout/",
+   "target": "mod:py:apps/orders",
+   "kind": "handled_by",
+   "label": "checkout",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/urls.py",
+     "line": 10,
+     "symbol": "views.checkout"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/orders/checkout/",
+   "target": "model:orders.Order",
+   "kind": "uses",
+   "label": "reads/writes",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/services.py",
+     "line": 10,
+     "symbol": "Order.objects",
+     "detail": "referenced in place_order()"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/orders/checkout/",
+   "target": "model:orders.OrderItem",
+   "kind": "uses",
+   "label": "reads/writes",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/services.py",
+     "line": 14,
+     "symbol": "OrderItem.objects",
+     "detail": "referenced in place_order()"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/orders/checkout/",
+   "target": "model:orders.Product",
+   "kind": "uses",
+   "label": "reads/writes",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/services.py",
+     "line": 13,
+     "symbol": "Product.objects",
+     "detail": "referenced in place_order()"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/orders/checkout/",
+   "target": "model:payments.Payment",
+   "kind": "uses",
+   "label": "reads/writes",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/services.py",
+     "line": 10,
+     "symbol": "Payment.objects",
+     "detail": "referenced in start_payment()"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/orders/checkout/",
+   "target": "task:apps.payments.tasks.charge_payment",
+   "kind": "enqueues",
+   "label": "enqueue",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/services.py",
+     "line": 11,
+     "symbol": "charge_payment.delay",
+     "detail": "referenced in start_payment()"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/orders/orders/",
+   "target": "mod:py:apps/orders",
+   "kind": "handled_by",
+   "label": "OrderViewSet",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/urls.py",
+     "line": 7,
+     "symbol": "views.OrderViewSet"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/orders/orders/",
+   "target": "model:orders.Order",
+   "kind": "uses",
+   "label": "reads/writes",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/orders/views.py",
+     "line": 14,
+     "symbol": "Order.objects",
+     "detail": "referenced in OrderViewSet()"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/payments/webhooks/stripe/",
+   "target": "ext:stripe",
+   "kind": "calls",
+   "label": "SDK",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/views.py",
+     "line": 10,
+     "symbol": "stripe.api_key",
+     "detail": "referenced in stripe_webhook()"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/payments/webhooks/stripe/",
+   "target": "mod:py:apps/payments",
+   "kind": "handled_by",
+   "label": "stripe_webhook",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/urls.py",
+     "line": 6,
+     "symbol": "stripe_webhook"
+    }
+   ]
+  },
+  {
+   "source": "route:django:/api/payments/webhooks/stripe/",
+   "target": "model:payments.Payment",
+   "kind": "uses",
+   "label": "reads/writes",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/views.py",
+     "line": 11,
+     "symbol": "Payment.objects",
+     "detail": "referenced in stripe_webhook()"
+    }
+   ]
+  },
+  {
+   "source": "scheduler:celery-beat",
+   "target": "task:apps.payments.tasks.retry_failed_payments",
+   "kind": "schedules",
+   "label": "retry-failed-payments",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 52,
+     "symbol": "apps.payments.tasks.retry_failed_payments",
+     "detail": "900.0"
+    }
+   ]
+  },
+  {
+   "source": "task:apps.notifications.tasks.send_receipt_email",
+   "target": "ext:sendgrid",
+   "kind": "calls",
+   "label": "SDK",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/notifications/tasks.py",
+     "line": 11,
+     "symbol": "Mail"
+    },
+    {
+     "file": "apps/notifications/tasks.py",
+     "line": 12,
+     "symbol": "SendGridAPIClient"
+    }
+   ],
+   "attrs": {
+    "count": 2
+   }
+  },
+  {
+   "source": "task:apps.notifications.tasks.send_receipt_email",
+   "target": "model:orders.Order",
+   "kind": "uses",
+   "label": "reads/writes",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/notifications/tasks.py",
+     "line": 10,
+     "symbol": "Order"
+    }
+   ]
+  },
+  {
+   "source": "task:apps.payments.tasks.charge_payment",
+   "target": "ext:stripe",
+   "kind": "calls",
+   "label": "SDK",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 16,
+     "symbol": "stripe"
+    }
+   ]
+  },
+  {
+   "source": "task:apps.payments.tasks.charge_payment",
+   "target": "model:payments.Payment",
+   "kind": "uses",
+   "label": "reads/writes",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 12,
+     "symbol": "Payment"
+    }
+   ]
+  },
+  {
+   "source": "task:apps.payments.tasks.charge_payment",
+   "target": "queue:redis",
+   "kind": "publishes",
+   "label": "task message",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 21,
+     "symbol": "delay",
+     "detail": "send_receipt_email.delay()"
+    }
+   ]
+  },
+  {
+   "source": "task:apps.payments.tasks.charge_payment",
+   "target": "task:apps.notifications.tasks.send_receipt_email",
+   "kind": "enqueues",
+   "label": "delay",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 21,
+     "symbol": "delay",
+     "detail": "send_receipt_email.delay()"
+    }
+   ]
+  },
+  {
+   "source": "task:apps.payments.tasks.retry_failed_payments",
+   "target": "model:payments.Payment",
+   "kind": "uses",
+   "label": "reads/writes",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 26,
+     "symbol": "Payment"
+    }
+   ]
+  },
+  {
+   "source": "task:apps.payments.tasks.retry_failed_payments",
+   "target": "queue:redis",
+   "kind": "publishes",
+   "label": "task message",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 27,
+     "symbol": "delay",
+     "detail": "charge_payment.delay()"
+    }
+   ]
+  },
+  {
+   "source": "task:apps.payments.tasks.retry_failed_payments",
+   "target": "task:apps.payments.tasks.charge_payment",
+   "kind": "enqueues",
+   "label": "delay",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 27,
+     "symbol": "delay",
+     "detail": "charge_payment.delay()"
+    }
+   ]
+  },
+  {
+   "source": "tests:python",
+   "target": "mod:py:apps/orders",
+   "kind": "tests",
+   "label": "tests",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "tests/test_orders.py",
+     "line": 3,
+     "symbol": "from apps.orders.services import place_order"
+    }
+   ]
+  },
+  {
+   "source": "worker:celery",
+   "target": "app:django",
+   "kind": "shares_code",
+   "label": "same codebase",
+   "verification": "INFERRED",
+   "confidence": 0.6,
+   "evidence": [
+    {
+     "file": "config/celery.py",
+     "line": 7,
+     "symbol": "Celery",
+     "detail": "Celery application"
+    }
+   ]
+  },
+  {
+   "source": "worker:celery",
+   "target": "queue:redis",
+   "kind": "consumes",
+   "label": "consumes tasks",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "config/settings.py",
+     "line": 50,
+     "symbol": "CELERY_BROKER_URL",
+     "detail": "redis://redis:6379/0"
+    }
+   ]
+  },
+  {
+   "source": "worker:celery",
+   "target": "task:apps.notifications.tasks.send_receipt_email",
+   "kind": "executes",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/notifications/tasks.py",
+     "line": 9,
+     "symbol": "send_receipt_email",
+     "detail": "@shared_task"
+    }
+   ]
+  },
+  {
+   "source": "worker:celery",
+   "target": "task:apps.payments.tasks.charge_payment",
+   "kind": "executes",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 11,
+     "symbol": "charge_payment",
+     "detail": "@shared_task"
+    }
+   ]
+  },
+  {
+   "source": "worker:celery",
+   "target": "task:apps.payments.tasks.retry_failed_payments",
+   "kind": "executes",
+   "label": "",
+   "verification": "VERIFIED",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "apps/payments/tasks.py",
+     "line": 25,
+     "symbol": "retry_failed_payments",
+     "detail": "@shared_task"
+    }
+   ]
+  }
+ ],
+ "diagrams": [
+  {
+   "path": "architecture/system-context.mmd",
+   "title": "System context",
+   "category": "architecture",
+   "kind": "flowchart",
+   "description": "The system as a black box, its users and the external systems it talks to.",
+   "components": [
+    "app:django",
+    "ext:sendgrid",
+    "ext:stripe"
+   ],
+   "sources": [
+    "apps/notifications/tasks.py",
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "apps/payments/views.py",
+    "config/settings.py",
+    "manage.py",
+    "requirements.txt"
+   ],
+   "verification": {
+    "verified": 8,
+    "inferred": 0
+   },
+   "sha256": "284e683a371cd00ac7fc1dabb6c2b84f52bf277eda1160f6210576d966c004db",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/architecture/system-context.svg",
+   "notes": []
+  },
+  {
+   "path": "architecture/containers.mmd",
+   "title": "Containers",
+   "category": "architecture",
+   "kind": "flowchart",
+   "description": "Runtime containers from docker-compose and how they connect (depends_on, env URLs, proxies).",
+   "components": [
+    "container:beat",
+    "container:db",
+    "container:redis",
+    "container:web",
+    "container:worker",
+    "ext:sendgrid",
+    "ext:stripe"
+   ],
+   "sources": [
+    "apps/notifications/tasks.py",
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "apps/payments/views.py",
+    "docker-compose.yml",
+    "requirements.txt"
+   ],
+   "verification": {
+    "verified": 20,
+    "inferred": 0
+   },
+   "sha256": "be9ae24495eb20ba3803f4a58f59b207caa1de1ab0cebd848008a22f003ab5c2",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/architecture/containers.svg",
+   "notes": []
+  },
+  {
+   "path": "architecture/backend-components.mmd",
+   "title": "Backend components",
+   "category": "architecture",
+   "kind": "flowchart",
+   "description": "Backend modules split into architectural roles (API, services, models, tasks...) with their verified import relationships, data stores and integrations.",
+   "components": [
+    "db:postgresql",
+    "ext:sendgrid",
+    "ext:stripe",
+    "mod:py:.",
+    "mod:py:apps/accounts",
+    "mod:py:apps/notifications",
+    "mod:py:apps/orders",
+    "mod:py:apps/payments",
+    "mod:py:config",
+    "queue:redis"
+   ],
+   "sources": [
+    "apps/accounts/__init__.py",
+    "apps/accounts/models.py",
+    "apps/accounts/serializers.py",
+    "apps/accounts/urls.py",
+    "apps/accounts/views.py",
+    "apps/notifications/__init__.py",
+    "apps/notifications/tasks.py",
+    "apps/orders/__init__.py",
+    "apps/orders/models.py",
+    "apps/orders/serializers.py",
+    "apps/orders/services.py",
+    "apps/orders/urls.py",
+    "apps/orders/views.py",
+    "apps/payments/__init__.py",
+    "apps/payments/models.py",
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "apps/payments/urls.py",
+    "apps/payments/views.py",
+    "config/__init__.py",
+    "config/celery.py",
+    "config/settings.py",
+    "config/urls.py",
+    "config/wsgi.py",
+    "docker-compose.yml",
+    "manage.py",
+    "requirements.txt"
+   ],
+   "verification": {
+    "verified": 13,
+    "inferred": 0
+   },
+   "sha256": "3bb653a7b8cfa2f40a20aa9700e562827335668a89d824e55d7c931fae51fc2d",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/architecture/backend-components.svg",
+   "notes": []
+  },
+  {
+   "path": "architecture/infrastructure.mmd",
+   "title": "Infrastructure",
+   "category": "architecture",
+   "kind": "flowchart",
+   "description": "Deployment-level view: containers, cloud resources and CI/CD pipelines.",
+   "components": [
+    "ci:github-workflows-ci-yml",
+    "container:beat",
+    "container:db",
+    "container:redis",
+    "container:web",
+    "container:worker"
+   ],
+   "sources": [
+    ".github/workflows/ci.yml",
+    "docker-compose.yml"
+   ],
+   "verification": {
+    "verified": 15,
+    "inferred": 0
+   },
+   "sha256": "64033ea3c922feb8014d6185c2db74e4512529fb7e5c6c28e280673cfdce3969",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/architecture/infrastructure.svg",
+   "notes": []
+  },
+  {
+   "path": "data/database-erd.mmd",
+   "title": "Database ERD",
+   "category": "data",
+   "kind": "erDiagram",
+   "description": "Entities and relationships extracted from Django model definitions.",
+   "components": [
+    "model:accounts.Address",
+    "model:accounts.User",
+    "model:orders.Order",
+    "model:orders.OrderItem",
+    "model:orders.Product",
+    "model:payments.Payment"
+   ],
+   "sources": [
+    "apps/accounts/models.py",
+    "apps/orders/models.py",
+    "apps/payments/models.py"
+   ],
+   "verification": {
+    "verified": 12,
+    "inferred": 0
+   },
+   "sha256": "863094752919976a51c4fe0259a4bc64119d39a842138a95d99c0ba0a9859f4b",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/data/database-erd.svg",
+   "notes": []
+  },
+  {
+   "path": "data/data-flow.mmd",
+   "title": "Data flow",
+   "category": "data",
+   "kind": "flowchart",
+   "description": "How requests and background jobs move data between entry points, application modules, persistence, queues and external systems.",
+   "components": [
+    "db:postgresql",
+    "ext:sendgrid",
+    "ext:stripe",
+    "mod:py:apps/accounts",
+    "mod:py:apps/notifications",
+    "mod:py:apps/orders",
+    "mod:py:apps/payments",
+    "mod:py:config",
+    "model:accounts.User",
+    "model:orders.Order",
+    "model:orders.OrderItem",
+    "model:orders.Product",
+    "model:payments.Payment",
+    "queue:redis",
+    "route:django:/admin/",
+    "route:django:/api/accounts/me/",
+    "route:django:/api/auth/token/",
+    "route:django:/api/auth/token/refresh/",
+    "route:django:/api/orders/checkout/",
+    "route:django:/api/orders/orders/",
+    "route:django:/api/payments/webhooks/stripe/",
+    "scheduler:celery-beat",
+    "task:apps.notifications.tasks.send_receipt_email",
+    "task:apps.payments.tasks.charge_payment",
+    "task:apps.payments.tasks.retry_failed_payments",
+    "worker:celery"
+   ],
+   "sources": [
+    "apps/accounts/__init__.py",
+    "apps/accounts/models.py",
+    "apps/accounts/serializers.py",
+    "apps/accounts/urls.py",
+    "apps/accounts/views.py",
+    "apps/notifications/__init__.py",
+    "apps/notifications/tasks.py",
+    "apps/orders/__init__.py",
+    "apps/orders/models.py",
+    "apps/orders/serializers.py",
+    "apps/orders/services.py",
+    "apps/orders/urls.py",
+    "apps/orders/views.py",
+    "apps/payments/__init__.py",
+    "apps/payments/models.py",
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "apps/payments/urls.py",
+    "apps/payments/views.py",
+    "config/__init__.py",
+    "config/celery.py",
+    "config/settings.py",
+    "config/urls.py",
+    "config/wsgi.py",
+    "docker-compose.yml",
+    "requirements.txt"
+   ],
+   "verification": {
+    "verified": 58,
+    "inferred": 0
+   },
+   "sha256": "9f1d694aee85fb4424200bf6ee45631152d066b8c94f6fc674c824a43e9295bd",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/data/data-flow.svg",
+   "notes": []
+  },
+  {
+   "path": "dependencies/module-dependencies.mmd",
+   "title": "Module dependencies",
+   "category": "dependencies",
+   "kind": "flowchart",
+   "description": "Internal module dependencies extracted from import statements (Python AST, JS/TS import/require).",
+   "components": [
+    "mod:py:.",
+    "mod:py:apps/accounts",
+    "mod:py:apps/notifications",
+    "mod:py:apps/orders",
+    "mod:py:apps/payments",
+    "mod:py:config"
+   ],
+   "sources": [
+    "apps/accounts/__init__.py",
+    "apps/accounts/models.py",
+    "apps/accounts/serializers.py",
+    "apps/accounts/urls.py",
+    "apps/accounts/views.py",
+    "apps/notifications/__init__.py",
+    "apps/notifications/tasks.py",
+    "apps/orders/__init__.py",
+    "apps/orders/models.py",
+    "apps/orders/serializers.py",
+    "apps/orders/services.py",
+    "apps/orders/urls.py",
+    "apps/orders/views.py",
+    "apps/payments/__init__.py",
+    "apps/payments/models.py",
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "apps/payments/urls.py",
+    "apps/payments/views.py",
+    "config/__init__.py",
+    "config/celery.py",
+    "config/settings.py",
+    "config/urls.py",
+    "config/wsgi.py",
+    "manage.py"
+   ],
+   "verification": {
+    "verified": 10,
+    "inferred": 0
+   },
+   "sha256": "4fe611ff0eea4f8713acaac4c31945cff0577d37c353b40570357f55ccab99bc",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/dependencies/module-dependencies.svg",
+   "notes": []
+  },
+  {
+   "path": "workflows/authentication.mmd",
+   "title": "Authentication workflow",
+   "category": "workflows",
+   "kind": "sequenceDiagram",
+   "description": "How clients authenticate (JWT bearer tokens (Simple JWT)); built from detected auth configuration and endpoints.",
+   "components": [
+    "auth:django-session",
+    "auth:jwt",
+    "model:accounts.User",
+    "route:django:/api/auth/token/",
+    "route:django:/api/auth/token/refresh/"
+   ],
+   "sources": [
+    "apps/accounts/models.py",
+    "config/settings.py",
+    "config/urls.py"
+   ],
+   "verification": {
+    "verified": 5,
+    "inferred": 0
+   },
+   "sha256": "b1d2bcdb8163d7354fff0d7ddac1fa757a61872c36a22468799a042bd04fbffa",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/workflows/authentication.svg",
+   "notes": [
+    "Dotted arrows / (inferred) = behaviour implied by the framework or library, not visible in project code"
+   ]
+  },
+  {
+   "path": "workflows/api-lifecycle.mmd",
+   "title": "API request lifecycle",
+   "category": "workflows",
+   "kind": "sequenceDiagram",
+   "description": "Path of an HTTP request through the stack, using POST /api/orders/checkout/ as the example.",
+   "components": [
+    "app:django",
+    "db:postgresql",
+    "mod:py:apps/orders",
+    "queue:redis",
+    "route:django:/api/orders/checkout/",
+    "task:apps.payments.tasks.charge_payment"
+   ],
+   "sources": [
+    "apps/orders/__init__.py",
+    "apps/orders/models.py",
+    "apps/orders/serializers.py",
+    "apps/orders/services.py",
+    "apps/orders/urls.py",
+    "apps/orders/views.py",
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "config/settings.py",
+    "docker-compose.yml",
+    "manage.py"
+   ],
+   "verification": {
+    "verified": 11,
+    "inferred": 0
+   },
+   "sha256": "ad0ffc06b82ec033a2561f3e600498b245eb24007c542c2c8f859ec967f0c5c3",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/workflows/api-lifecycle.svg",
+   "notes": [
+    "Example route chosen automatically because it touches the most components"
+   ]
+  },
+  {
+   "path": "workflows/background-jobs.mmd",
+   "title": "Background jobs",
+   "category": "workflows",
+   "kind": "sequenceDiagram",
+   "description": "Who enqueues each background task, how it reaches a worker, what it touches and how it retries.",
+   "components": [
+    "ext:sendgrid",
+    "ext:stripe",
+    "mod:py:apps/payments",
+    "queue:redis",
+    "scheduler:celery-beat",
+    "task:apps.notifications.tasks.send_receipt_email",
+    "task:apps.payments.tasks.charge_payment",
+    "task:apps.payments.tasks.retry_failed_payments",
+    "worker:celery"
+   ],
+   "sources": [
+    "apps/notifications/tasks.py",
+    "apps/payments/__init__.py",
+    "apps/payments/models.py",
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "apps/payments/urls.py",
+    "apps/payments/views.py",
+    "config/celery.py",
+    "config/settings.py",
+    "docker-compose.yml",
+    "requirements.txt"
+   ],
+   "verification": {
+    "verified": 18,
+    "inferred": 0
+   },
+   "sha256": "e60ac7dbaae7a30d8b4c158d1d538c999d281d22286614888ad9f4cac8e97f7c",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/workflows/background-jobs.svg",
+   "notes": [
+    "Up to 4 tasks are shown, prioritised by producers/schedules and retry policy"
+   ]
+  },
+  {
+   "path": "workflows/payments.mmd",
+   "title": "apps/payments/ workflow",
+   "category": "workflows",
+   "kind": "flowchart",
+   "description": "End-to-end flow of the apps/payments/ domain: its HTTP entry points, the models it persists, the jobs it enqueues and the external systems it calls.",
+   "components": [
+    "db:postgresql",
+    "ext:stripe",
+    "mod:py:apps/payments",
+    "model:orders.Order",
+    "model:payments.Payment",
+    "queue:redis",
+    "route:django:/api/orders/checkout/",
+    "route:django:/api/payments/webhooks/stripe/",
+    "scheduler:celery-beat",
+    "task:apps.notifications.tasks.send_receipt_email",
+    "task:apps.payments.tasks.charge_payment",
+    "task:apps.payments.tasks.retry_failed_payments"
+   ],
+   "sources": [
+    "apps/notifications/tasks.py",
+    "apps/orders/models.py",
+    "apps/orders/urls.py",
+    "apps/orders/views.py",
+    "apps/payments/__init__.py",
+    "apps/payments/models.py",
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "apps/payments/urls.py",
+    "apps/payments/views.py",
+    "config/settings.py",
+    "docker-compose.yml",
+    "requirements.txt"
+   ],
+   "verification": {
+    "verified": 30,
+    "inferred": 0
+   },
+   "sha256": "b90da24f85aed713e1d46983cf76ca0d028616c8dec8957ddfb0c5c4d0af76a7",
+   "valid": true,
+   "issues": [],
+   "rendered": "rendered/workflows/payments.svg",
+   "notes": []
+  }
+ ],
+ "skipped": [
+  {
+   "path": "architecture/frontend-components.mmd",
+   "category": "architecture",
+   "reason": "No frontend application (pages, UI components) was detected"
+  }
+ ],
+ "modules": {
+  "mod:py:.": {
+   "path": "",
+   "language": "python",
+   "files": [
+    "manage.py"
+   ],
+   "roles": {
+    "Core": [
+     "manage.py"
+    ]
+   },
+   "depends_on": [],
+   "dependents": [],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "dependencies/module-dependencies.mmd"
+   ]
+  },
+  "mod:py:apps/accounts": {
+   "path": "apps/accounts",
+   "language": "python",
+   "files": [
+    "apps/accounts/__init__.py",
+    "apps/accounts/models.py",
+    "apps/accounts/serializers.py",
+    "apps/accounts/urls.py",
+    "apps/accounts/views.py"
+   ],
+   "roles": {
+    "API": [
+     "apps/accounts/views.py"
+    ],
+    "Models": [
+     "apps/accounts/models.py"
+    ],
+    "Routing": [
+     "apps/accounts/urls.py"
+    ],
+    "Schemas": [
+     "apps/accounts/serializers.py"
+    ]
+   },
+   "depends_on": [],
+   "dependents": [],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd"
+   ]
+  },
+  "mod:py:apps/notifications": {
+   "path": "apps/notifications",
+   "language": "python",
+   "files": [
+    "apps/notifications/__init__.py",
+    "apps/notifications/tasks.py"
+   ],
+   "roles": {
+    "Tasks": [
+     "apps/notifications/tasks.py"
+    ]
+   },
+   "depends_on": [
+    "mod:py:apps/orders"
+   ],
+   "dependents": [
+    "mod:py:apps/payments"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd"
+   ]
+  },
+  "mod:py:apps/orders": {
+   "path": "apps/orders",
+   "language": "python",
+   "files": [
+    "apps/orders/__init__.py",
+    "apps/orders/models.py",
+    "apps/orders/serializers.py",
+    "apps/orders/services.py",
+    "apps/orders/urls.py",
+    "apps/orders/views.py"
+   ],
+   "roles": {
+    "API": [
+     "apps/orders/views.py"
+    ],
+    "Models": [
+     "apps/orders/models.py"
+    ],
+    "Routing": [
+     "apps/orders/urls.py"
+    ],
+    "Schemas": [
+     "apps/orders/serializers.py"
+    ],
+    "Services": [
+     "apps/orders/services.py"
+    ]
+   },
+   "depends_on": [
+    "mod:py:apps/payments"
+   ],
+   "dependents": [
+    "mod:py:apps/notifications",
+    "mod:py:apps/payments"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd"
+   ]
+  },
+  "mod:py:apps/payments": {
+   "path": "apps/payments",
+   "language": "python",
+   "files": [
+    "apps/payments/__init__.py",
+    "apps/payments/models.py",
+    "apps/payments/services.py",
+    "apps/payments/tasks.py",
+    "apps/payments/urls.py",
+    "apps/payments/views.py"
+   ],
+   "roles": {
+    "API": [
+     "apps/payments/views.py"
+    ],
+    "Models": [
+     "apps/payments/models.py"
+    ],
+    "Routing": [
+     "apps/payments/urls.py"
+    ],
+    "Services": [
+     "apps/payments/services.py"
+    ],
+    "Tasks": [
+     "apps/payments/tasks.py"
+    ]
+   },
+   "depends_on": [
+    "mod:py:apps/notifications",
+    "mod:py:apps/orders"
+   ],
+   "dependents": [
+    "mod:py:apps/orders"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ]
+  },
+  "mod:py:config": {
+   "path": "config",
+   "language": "python",
+   "files": [
+    "config/__init__.py",
+    "config/celery.py",
+    "config/settings.py",
+    "config/urls.py",
+    "config/wsgi.py"
+   ],
+   "roles": {
+    "Config": [
+     "config/celery.py",
+     "config/settings.py",
+     "config/wsgi.py"
+    ],
+    "Routing": [
+     "config/urls.py"
+    ]
+   },
+   "depends_on": [],
+   "dependents": [],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd"
+   ]
+  }
+ },
+ "files": {
+  ".github/workflows/ci.yml": {
+   "sha256": "d0f0502e32a1a77f620ece70c88a74270fdd1a314bb6ae57324168bf14dca535",
+   "components": [
+    "ci:github-workflows-ci-yml"
+   ],
+   "diagrams": [
+    "architecture/infrastructure.mmd"
+   ]
+  },
+  "apps/accounts/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "module": "mod:py:apps/accounts",
+   "components": [
+    "mod:py:apps/accounts"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd"
+   ]
+  },
+  "apps/accounts/models.py": {
+   "sha256": "75f490383b21a1981ffd9606a9fd472c5eb4ca73c5a1f2d30e921516cceff6e4",
+   "module": "mod:py:apps/accounts",
+   "components": [
+    "mod:py:apps/accounts",
+    "model:accounts.Address",
+    "model:accounts.User"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "data/database-erd.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/authentication.mmd"
+   ]
+  },
+  "apps/accounts/serializers.py": {
+   "sha256": "b757d6a9c6f1abc523f90c996e0905ff0c3828c2faf731ca1c6c48b3bffbb44d",
+   "module": "mod:py:apps/accounts",
+   "components": [
+    "mod:py:apps/accounts"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd"
+   ],
+   "imports": [
+    "apps/accounts/models.py"
+   ]
+  },
+  "apps/accounts/urls.py": {
+   "sha256": "62c0369038ee70b4d39d69ff026024f1dccff4d9d59440ac83bdf68766f49260",
+   "module": "mod:py:apps/accounts",
+   "components": [
+    "mod:py:apps/accounts",
+    "route:django:/api/accounts/me/"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd"
+   ],
+   "imports": [
+    "apps/accounts/views.py"
+   ]
+  },
+  "apps/accounts/views.py": {
+   "sha256": "40ebd220e58624641b16136f2f920205f48f261c2c6aa4acb96cf6825b03cfc8",
+   "module": "mod:py:apps/accounts",
+   "components": [
+    "mod:py:apps/accounts",
+    "route:django:/api/accounts/me/"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd"
+   ],
+   "imports": [
+    "apps/accounts/models.py",
+    "apps/accounts/serializers.py"
+   ]
+  },
+  "apps/notifications/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "module": "mod:py:apps/notifications",
+   "components": [
+    "mod:py:apps/notifications"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd"
+   ]
+  },
+  "apps/notifications/tasks.py": {
+   "sha256": "140f5bfcf1faf66a3eab604f3e7b1018efcac14c549e3798ff0b5254ed69476c",
+   "module": "mod:py:apps/notifications",
+   "components": [
+    "ext:sendgrid",
+    "mod:py:apps/notifications",
+    "task:apps.notifications.tasks.send_receipt_email"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "architecture/containers.mmd",
+    "architecture/system-context.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ],
+   "imports": [
+    "apps/orders/models.py"
+   ]
+  },
+  "apps/orders/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "module": "mod:py:apps/orders",
+   "components": [
+    "mod:py:apps/orders"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd"
+   ]
+  },
+  "apps/orders/models.py": {
+   "sha256": "14052804b202fcd923ab3b491e547b9652b6c10817ebdc6c367843f98b0be165",
+   "module": "mod:py:apps/orders",
+   "components": [
+    "mod:py:apps/orders",
+    "model:orders.Order",
+    "model:orders.OrderItem",
+    "model:orders.Product"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "data/database-erd.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd",
+    "workflows/payments.mmd"
+   ]
+  },
+  "apps/orders/serializers.py": {
+   "sha256": "e44edccae150cc79c9a07d7a7e1ecf82476716fcf60014d909a3a830940c077d",
+   "module": "mod:py:apps/orders",
+   "components": [
+    "mod:py:apps/orders"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd"
+   ],
+   "imports": [
+    "apps/orders/models.py"
+   ]
+  },
+  "apps/orders/services.py": {
+   "sha256": "823ba30cb147d563b91e5087cc41b0d9a560c91e1d22297c15ae1853dcc84e22",
+   "module": "mod:py:apps/orders",
+   "components": [
+    "mod:py:apps/orders"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd"
+   ],
+   "imports": [
+    "apps/orders/models.py",
+    "apps/payments/services.py"
+   ]
+  },
+  "apps/orders/urls.py": {
+   "sha256": "edbec24ca74b2589aab12010f9aacfb106933e62499284edd4ef5fd688361ba1",
+   "module": "mod:py:apps/orders",
+   "components": [
+    "mod:py:apps/orders",
+    "route:django:/api/orders/checkout/",
+    "route:django:/api/orders/orders/"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd",
+    "workflows/payments.mmd"
+   ],
+   "imports": [
+    "apps/orders/views.py"
+   ]
+  },
+  "apps/orders/views.py": {
+   "sha256": "d2af20b82968635263eed61300ee64ef8d62f973314bd0f52cc282f46700adc0",
+   "module": "mod:py:apps/orders",
+   "components": [
+    "mod:py:apps/orders",
+    "route:django:/api/orders/checkout/",
+    "route:django:/api/orders/orders/"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd",
+    "workflows/payments.mmd"
+   ],
+   "imports": [
+    "apps/orders/models.py",
+    "apps/orders/serializers.py",
+    "apps/orders/services.py"
+   ]
+  },
+  "apps/payments/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "module": "mod:py:apps/payments",
+   "components": [
+    "mod:py:apps/payments"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ]
+  },
+  "apps/payments/models.py": {
+   "sha256": "e8da64b033634b9d1fdc0a747b5ea3b1eb6c376737a0fab3de83be5f371c8220",
+   "module": "mod:py:apps/payments",
+   "components": [
+    "mod:py:apps/payments",
+    "model:payments.Payment"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "data/database-erd.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ],
+   "imports": [
+    "apps/orders/models.py"
+   ]
+  },
+  "apps/payments/services.py": {
+   "sha256": "6cc3f5a943828fdafddd2246f6334446fa1390ce3576ec4837b7c82d4814b5aa",
+   "module": "mod:py:apps/payments",
+   "components": [
+    "ext:stripe",
+    "mod:py:apps/payments"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "architecture/containers.mmd",
+    "architecture/system-context.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ],
+   "imports": [
+    "apps/payments/models.py",
+    "apps/payments/tasks.py"
+   ]
+  },
+  "apps/payments/tasks.py": {
+   "sha256": "c82deee6380decf6711493c7dbe0c4d13220bf8a2f8a83e7bd36a01e6b095245",
+   "module": "mod:py:apps/payments",
+   "components": [
+    "ext:stripe",
+    "mod:py:apps/payments",
+    "task:apps.payments.tasks.charge_payment",
+    "task:apps.payments.tasks.retry_failed_payments"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "architecture/containers.mmd",
+    "architecture/system-context.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ],
+   "imports": [
+    "apps/notifications/tasks.py",
+    "apps/payments/models.py",
+    "apps/payments/services.py"
+   ]
+  },
+  "apps/payments/urls.py": {
+   "sha256": "4360b60e724480984f15548a2d3268e23f4d11592e9c9e4a6f51a8fc18520804",
+   "module": "mod:py:apps/payments",
+   "components": [
+    "mod:py:apps/payments",
+    "route:django:/api/payments/webhooks/stripe/"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ],
+   "imports": [
+    "apps/payments/views.py"
+   ]
+  },
+  "apps/payments/views.py": {
+   "sha256": "591ffcaad8adf4cfe5cc0f22e721e7e432c72024497594e254680b0c56f813bd",
+   "module": "mod:py:apps/payments",
+   "components": [
+    "ext:stripe",
+    "mod:py:apps/payments",
+    "route:django:/api/payments/webhooks/stripe/"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "architecture/containers.mmd",
+    "architecture/system-context.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ],
+   "imports": [
+    "apps/payments/models.py"
+   ]
+  },
+  "config/__init__.py": {
+   "sha256": "8974a9c493587f508e73f358876ade4f3ab0369012b29ffb14280dbe30f721ce",
+   "module": "mod:py:config",
+   "components": [
+    "mod:py:config"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd"
+   ],
+   "imports": [
+    "config/celery.py"
+   ]
+  },
+  "config/celery.py": {
+   "sha256": "cb22a65e936ed28e2ceed3ee27633c45a1462013940e3d5ec6ef3187df930ebe",
+   "module": "mod:py:config",
+   "components": [
+    "mod:py:config",
+    "worker:celery"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/background-jobs.mmd"
+   ]
+  },
+  "config/settings.py": {
+   "sha256": "932ccc7d1be67727a2758b29db9b0097430b00a14f552dfbc65c9363f7244c24",
+   "module": "mod:py:config",
+   "components": [
+    "app:django",
+    "auth:django-session",
+    "auth:jwt",
+    "db:postgresql",
+    "mod:py:apps/accounts",
+    "mod:py:apps/notifications",
+    "mod:py:apps/orders",
+    "mod:py:apps/payments",
+    "mod:py:config",
+    "queue:redis",
+    "scheduler:celery-beat"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "architecture/system-context.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd",
+    "workflows/authentication.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ]
+  },
+  "config/urls.py": {
+   "sha256": "33c539b0f421de6531e95dcf6631519aac0d9472d99e0df8f69e87e524a23eb1",
+   "module": "mod:py:config",
+   "components": [
+    "mod:py:config",
+    "route:django:/admin/",
+    "route:django:/api/auth/token/",
+    "route:django:/api/auth/token/refresh/"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/authentication.mmd"
+   ]
+  },
+  "config/wsgi.py": {
+   "sha256": "eb7f8735b681c167c367035512691ea8a41bf6986db9fc43c28c51f3841ecac4",
+   "module": "mod:py:config",
+   "components": [
+    "entry:config/wsgi.py",
+    "mod:py:config"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "data/data-flow.mmd",
+    "dependencies/module-dependencies.mmd"
+   ]
+  },
+  "docker-compose.yml": {
+   "sha256": "aa8380d1a0379c175e70436c1976f21a0eb4f5e04dddcaec1ce57f23ab9955a5",
+   "components": [
+    "container:beat",
+    "container:db",
+    "container:redis",
+    "container:web",
+    "container:worker",
+    "db:postgresql",
+    "queue:redis"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "architecture/containers.mmd",
+    "architecture/infrastructure.mmd",
+    "data/data-flow.mmd",
+    "workflows/api-lifecycle.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ]
+  },
+  "docs/adr/0001-celery-for-payment-retries.md": {
+   "sha256": "70d81a6f80d8d6d1b7692101f4c7b53b54ebf189af8dc07e215b9918acf64e03",
+   "components": [
+    "decision:docs-adr-0001-celery-for-payment-retries-md"
+   ]
+  },
+  "manage.py": {
+   "sha256": "3076bca305cce92aa93e32528acfacc2232545506799319b0c86b961bda6dde9",
+   "module": "mod:py:.",
+   "components": [
+    "app:django",
+    "entry:manage.py",
+    "mod:py:."
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "architecture/system-context.mmd",
+    "dependencies/module-dependencies.mmd",
+    "workflows/api-lifecycle.mmd"
+   ]
+  },
+  "requirements.txt": {
+   "sha256": "e21894856687a4627508c9b4ca2ae791218281ec0fb341479c4ac5a4919ce655",
+   "components": [
+    "ext:sendgrid",
+    "ext:stripe"
+   ],
+   "diagrams": [
+    "architecture/backend-components.mmd",
+    "architecture/containers.mmd",
+    "architecture/system-context.mmd",
+    "data/data-flow.mmd",
+    "workflows/background-jobs.mmd",
+    "workflows/payments.mmd"
+   ]
+  },
+  "tests/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "components": [
+    "tests:python"
+   ]
+  },
+  "tests/test_orders.py": {
+   "sha256": "ae87cf820f8983f636df49b4698d8c1d10006636b150e5c9c1bfaab840090ddf",
+   "components": [
+    "tests:python"
+   ]
+  }
+ },
+ "unknowns": [],
+ "scanned_files": {
+  ".github/workflows/ci.yml": "d0f0502e32a1a77f620ece70c88a74270fdd1a314bb6ae57324168bf14dca535",
+  "Dockerfile": "4f39aae8fd5142be22750026ed86f445e1b1d3231a13c8a18314854c3cfd9f5c",
+  "apps/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "apps/accounts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "apps/accounts/models.py": "75f490383b21a1981ffd9606a9fd472c5eb4ca73c5a1f2d30e921516cceff6e4",
+  "apps/accounts/serializers.py": "b757d6a9c6f1abc523f90c996e0905ff0c3828c2faf731ca1c6c48b3bffbb44d",
+  "apps/accounts/urls.py": "62c0369038ee70b4d39d69ff026024f1dccff4d9d59440ac83bdf68766f49260",
+  "apps/accounts/views.py": "40ebd220e58624641b16136f2f920205f48f261c2c6aa4acb96cf6825b03cfc8",
+  "apps/notifications/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "apps/notifications/tasks.py": "140f5bfcf1faf66a3eab604f3e7b1018efcac14c549e3798ff0b5254ed69476c",
+  "apps/orders/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "apps/orders/models.py": "14052804b202fcd923ab3b491e547b9652b6c10817ebdc6c367843f98b0be165",
+  "apps/orders/serializers.py": "e44edccae150cc79c9a07d7a7e1ecf82476716fcf60014d909a3a830940c077d",
+  "apps/orders/services.py": "823ba30cb147d563b91e5087cc41b0d9a560c91e1d22297c15ae1853dcc84e22",
+  "apps/orders/urls.py": "edbec24ca74b2589aab12010f9aacfb106933e62499284edd4ef5fd688361ba1",
+  "apps/orders/views.py": "d2af20b82968635263eed61300ee64ef8d62f973314bd0f52cc282f46700adc0",
+  "apps/payments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "apps/payments/models.py": "e8da64b033634b9d1fdc0a747b5ea3b1eb6c376737a0fab3de83be5f371c8220",
+  "apps/payments/services.py": "6cc3f5a943828fdafddd2246f6334446fa1390ce3576ec4837b7c82d4814b5aa",
+  "apps/payments/tasks.py": "c82deee6380decf6711493c7dbe0c4d13220bf8a2f8a83e7bd36a01e6b095245",
+  "apps/payments/urls.py": "4360b60e724480984f15548a2d3268e23f4d11592e9c9e4a6f51a8fc18520804",
+  "apps/payments/views.py": "591ffcaad8adf4cfe5cc0f22e721e7e432c72024497594e254680b0c56f813bd",
+  "config/__init__.py": "8974a9c493587f508e73f358876ade4f3ab0369012b29ffb14280dbe30f721ce",
+  "config/celery.py": "cb22a65e936ed28e2ceed3ee27633c45a1462013940e3d5ec6ef3187df930ebe",
+  "config/settings.py": "932ccc7d1be67727a2758b29db9b0097430b00a14f552dfbc65c9363f7244c24",
+  "config/urls.py": "33c539b0f421de6531e95dcf6631519aac0d9472d99e0df8f69e87e524a23eb1",
+  "config/wsgi.py": "eb7f8735b681c167c367035512691ea8a41bf6986db9fc43c28c51f3841ecac4",
+  "docker-compose.yml": "aa8380d1a0379c175e70436c1976f21a0eb4f5e04dddcaec1ce57f23ab9955a5",
+  "docs/adr/0001-celery-for-payment-retries.md": "70d81a6f80d8d6d1b7692101f4c7b53b54ebf189af8dc07e215b9918acf64e03",
+  "manage.py": "3076bca305cce92aa93e32528acfacc2232545506799319b0c86b961bda6dde9",
+  "requirements.txt": "e21894856687a4627508c9b4ca2ae791218281ec0fb341479c4ac5a4919ce655",
+  "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/test_orders.py": "ae87cf820f8983f636df49b4698d8c1d10006636b150e5c9c1bfaab840090ddf"
+ },
+ "generated_files": {
+  "architecture/backend-components.mmd": "3bb653a7b8cfa2f40a20aa9700e562827335668a89d824e55d7c931fae51fc2d",
+  "architecture/containers.mmd": "be9ae24495eb20ba3803f4a58f59b207caa1de1ab0cebd848008a22f003ab5c2",
+  "architecture/infrastructure.mmd": "64033ea3c922feb8014d6185c2db74e4512529fb7e5c6c28e280673cfdce3969",
+  "architecture/system-context.mmd": "284e683a371cd00ac7fc1dabb6c2b84f52bf277eda1160f6210576d966c004db",
+  "data/data-flow.mmd": "9f1d694aee85fb4424200bf6ee45631152d066b8c94f6fc674c824a43e9295bd",
+  "data/database-erd.mmd": "863094752919976a51c4fe0259a4bc64119d39a842138a95d99c0ba0a9859f4b",
+  "dependencies/module-dependencies.mmd": "4fe611ff0eea4f8713acaac4c31945cff0577d37c353b40570357f55ccab99bc",
+  "index.md": "0eed8abc62c45de1e02db50bdec5e9193def449bc597b2ca42ebab75266f52b3",
+  "rendered/architecture/backend-components.svg": "9a3fd6be7aecab25ae904fd451b3b493fb32abcd37267aee1e85c8bbbd5f9ab4",
+  "rendered/architecture/containers.svg": "5c5e554a29d0091aa1b303c396ff39067c2233fe1f0f03d45ee93a578b5bfa67",
+  "rendered/architecture/infrastructure.svg": "1cbc07a345736dcaeca6091c4d1aa245d54f4761ff41a7fed23fca308caa459b",
+  "rendered/architecture/system-context.svg": "1b95f32dcc9f5cc64f7f8fb8874cffa403b6247df468130938ae3a70b1b5e243",
+  "rendered/data/data-flow.svg": "795ea608bbc9848e1fc9777939e9d295688b3d8fcb710802ee777392c3bb3ac3",
+  "rendered/data/database-erd.svg": "f917037efd2bc0283266f2679429448fe0df74753f7c3360063aba229fd82cd4",
+  "rendered/dependencies/module-dependencies.svg": "a2e9091505eab0b30d495a43c48c0a6f08af49efb4c8238c92d0d5e98a9dda11",
+  "rendered/workflows/api-lifecycle.svg": "b65a29c8e42f1045195128523becacfd7e5c7645a2fa794e8dc9a7087cfcf1fd",
+  "rendered/workflows/authentication.svg": "ad6250f18485fc8bf0f756ca20cb2c8447f920f8b26326d0e6f046446f52bfa6",
+  "rendered/workflows/background-jobs.svg": "ad5349550b7abe4be35a40e492ee5759b0dd265e08c918f31a7e4b73254404d6",
+  "rendered/workflows/payments.svg": "000cb24056279a926e76b934306c361f6b0d42488267fcdd82969e0bf7705c99",
+  "reports/architecture-drift.md": "3eaf18c2063290eb7942b5d4b800c9042d3e2bb1befbd6aa3db167c66810298c",
+  "reports/generation-report.md": "924d9083488164e91a311197c1eb40f6d0e040d3ca7aaca6ec9906db5c260de4",
+  "workflows/api-lifecycle.mmd": "ad0ffc06b82ec033a2561f3e600498b245eb24007c542c2c8f859ec967f0c5c3",
+  "workflows/authentication.mmd": "b1d2bcdb8163d7354fff0d7ddac1fa757a61872c36a22468799a042bd04fbffa",
+  "workflows/background-jobs.mmd": "e60ac7dbaae7a30d8b4c158d1d538c999d281d22286614888ad9f4cac8e97f7c",
+  "workflows/payments.mmd": "b90da24f85aed713e1d46983cf76ca0d028616c8dec8957ddfb0c5c4d0af76a7"
+ }
+}

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mermaid-lens"
+version = "0.1.0"
+description = "Mermaid-Py Architecture Intelligence: persistent, evidence-backed Mermaid architecture docs and context retrieval for AI coding agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["mermaid", "mermaid-py", "architecture", "diagrams", "claude-code", "documentation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Documentation",
+    "Environment :: Console",
+]
+dependencies = [
+    "mermaid-py>=0.9.0",
+    "pyyaml>=5.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1"]
+
+[project.scripts]
+mermaid-py = "mermaid_lens.cli:main"
+mermaid-lens = "mermaid_lens.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mermaid_lens"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills/project-architecture" = "mermaid_lens/_skill/project-architecture"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "skills", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["fixtures", ".*", "build", "dist"]
+markers = [
+    "network: test needs network access (mermaid.ink); skipped when offline",
+]
+addopts = "-ra"

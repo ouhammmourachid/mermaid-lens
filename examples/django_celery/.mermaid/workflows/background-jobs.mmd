@@ -1,0 +1,34 @@
+---
+title: django_celery - background jobs
+---
+sequenceDiagram
+	participant apps_payments as apps/payments/
+	participant redis__celery_broker as Redis (Celery broker)
+	apps_payments->>redis__celery_broker: charge_payment.delay()
+	participant retry_failed_payments_task as retry_failed_payments task
+	retry_failed_payments_task->>redis__celery_broker: charge_payment.delay()
+	participant celery_worker as Celery worker
+	redis__celery_broker->>celery_worker: deliver charge_payment
+	participant postgresql as PostgreSQL
+	participant stripe as Stripe
+	celery_worker->>celery_worker: run charge_payment()
+	loop retry on failure (autoretry_for=(expr), max_retries=5, retry_backoff=True)
+	celery_worker->>postgresql: read/write Payment
+	celery_worker->>stripe: Stripe API call
+	celery_worker->>redis__celery_broker: chain send_receipt_email
+	end
+	participant charge_payment_task as charge_payment task
+	charge_payment_task->>redis__celery_broker: send_receipt_email.delay()
+	redis__celery_broker->>celery_worker: deliver send_receipt_email
+	participant sendgrid as SendGrid
+	celery_worker->>celery_worker: run send_receipt_email()
+	loop retry on failure (max_retries=3)
+	celery_worker->>postgresql: read/write Order
+	celery_worker->>sendgrid: SendGrid API call
+	end
+	participant celery_beat_scheduler as Celery beat scheduler
+	celery_beat_scheduler->>redis__celery_broker: periodic retry_failed_payments (retry-failed-payments)
+	redis__celery_broker->>celery_worker: deliver retry_failed_payments
+	celery_worker->>celery_worker: run retry_failed_payments()
+	celery_worker->>postgresql: read/write Payment
+	celery_worker->>redis__celery_broker: chain charge_payment

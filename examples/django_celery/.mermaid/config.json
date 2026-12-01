@@ -1,0 +1,9 @@
+{
+  "renderer": "auto",
+  "exclude": [],
+  "context_max_chars": 6000,
+  "hooks": {
+    "session_start": false,
+    "post_tool_use": false
+  }
+}

@@ -1,0 +1,17 @@
+---
+title: Authentication - JWT bearer tokens (Simple JWT)
+---
+sequenceDiagram
+	participant client as Client
+	participant django_backend__config as Django backend (config)
+	client->>django_backend__config: POST /api/auth/token/ with credentials
+	participant postgresql as PostgreSQL
+	django_backend__config->>postgresql: load User and verify password
+	django_backend__config-->>client: JWT access + refresh tokens
+	client->>django_backend__config: protected endpoint with Authorization Bearer
+	django_backend__config->>django_backend__config: validate token (JWT bearer tokens (Simple JWT))
+	opt access token expired
+	client->>django_backend__config: POST /api/auth/token/refresh/ with refresh token
+	end
+	Note right of django_backend__config: configured via Django REST Framework
+	Note right of client: Also configured - Django authentication (sessions)

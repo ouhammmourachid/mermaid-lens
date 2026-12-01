@@ -1,0 +1,20 @@
+---
+title: API request lifecycle - POST /api/orders/checkout/
+---
+sequenceDiagram
+	participant client as Client
+	participant django_url_router__config_urls_py as Django URL router (config/urls.py)
+	participant middleware__5 as Middleware (5)
+	participant checkout__apps_orders as checkout (apps/orders/)
+	client->>django_url_router__config_urls_py: POST /api/orders/checkout/
+	django_url_router__config_urls_py->>middleware__5: SecurityMiddleware, SessionMiddleware, CommonMiddleware …
+	middleware__5->>checkout__apps_orders: dispatch to checkout
+	participant place_order____services_py as place_order() (services.py)
+	checkout__apps_orders->>place_order____services_py: call place_order()
+	participant orm_models as ORM models
+	place_order____services_py->>orm_models: query/save Order, OrderItem, Payment, Product
+	participant postgresql as PostgreSQL
+	orm_models->>postgresql: SQL
+	participant redis__celery_broker as Redis (Celery broker)
+	place_order____services_py->>redis__celery_broker: enqueue charge_payment
+	checkout__apps_orders-->>client: HTTP response

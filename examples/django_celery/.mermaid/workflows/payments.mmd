@@ -1,0 +1,54 @@
+---
+title: apps/payments/ workflow
+---
+flowchart LR
+	classDef app fill:#e8f1ff,color:#0b1f44,stroke:#3b6fd8
+	classDef async fill:#fdecef,color:#4a0d1b,stroke:#c2415d
+	classDef data fill:#fff4e0,color:#3d2800,stroke:#c98a1a
+	classDef external fill:#f4f4f5,color:#27272a,stroke:#71717a
+	py_apps_payments["apps/payments/"]
+py_apps_payments:::app
+	payments_payment["Payment"]
+payments_payment:::data
+	stripe("Stripe")
+stripe:::external
+	orders_order["Order"]
+orders_order:::data
+	apps_payments_tasks_charge_payment[/"charge_payment()<br/>retries"/]
+apps_payments_tasks_charge_payment:::async
+	redis[["Redis (Celery broker)"]]
+redis:::async
+	apps_notifications_tasks_send_receipt_em[/"send_receipt_email()<br/>retries"/]
+apps_notifications_tasks_send_receipt_em:::async
+	apps_payments_tasks_retry_failed_payment[/"retry_failed_payments()"/]
+apps_payments_tasks_retry_failed_payment:::async
+	django_api_orders_checkout(["POST /api/orders/checkout/"])
+django_api_orders_checkout:::app
+	celery_beat[["Celery beat scheduler"]]
+celery_beat:::async
+	postgresql[("PostgreSQL")]
+postgresql:::data
+	subgraph sg_entry ["Entry points"]
+	direction TB
+	django_api_payments_webhooks_stripe(["POST /api/payments/webhooks/stripe/"])
+django_api_payments_webhooks_stripe:::app
+end
+	django_api_payments_webhooks_stripe -->|"stripe_webhook"| py_apps_payments
+	django_api_payments_webhooks_stripe -->|"reads/writes"| payments_payment
+	django_api_payments_webhooks_stripe -->|"SDK"| stripe
+	py_apps_payments -->|"uses model"| orders_order
+	py_apps_payments -->|"uses model"| payments_payment
+	py_apps_payments -->|"SDK"| stripe
+	py_apps_payments -->|"delay"| apps_payments_tasks_charge_payment
+	py_apps_payments -->|"task message"| redis
+	apps_payments_tasks_charge_payment -->|"reads/writes"| payments_payment
+	apps_payments_tasks_charge_payment -->|"SDK"| stripe
+	apps_payments_tasks_charge_payment -->|"delay"| apps_notifications_tasks_send_receipt_em
+	apps_payments_tasks_charge_payment -->|"task message"| redis
+	apps_payments_tasks_retry_failed_payment -->|"delay"| apps_payments_tasks_charge_payment
+	django_api_orders_checkout -->|"enqueue"| apps_payments_tasks_charge_payment
+	apps_payments_tasks_retry_failed_payment -->|"reads/writes"| payments_payment
+	apps_payments_tasks_retry_failed_payment -->|"task message"| redis
+	celery_beat -->|"retry-failed-payments"| apps_payments_tasks_retry_failed_payment
+	orders_order --> postgresql
+	payments_payment --> postgresql

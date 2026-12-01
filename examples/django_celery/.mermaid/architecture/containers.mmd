@@ -1,0 +1,40 @@
+---
+title: django_celery - containers
+---
+flowchart LR
+	classDef actor fill:#ffffff,color:#18181b,stroke:#3f3f46
+	classDef external fill:#f4f4f5,color:#27272a,stroke:#71717a
+	classDef inferred stroke-width:1px,stroke-dasharray:4 3
+	classDef infra fill:#f3ecff,color:#26124d,stroke:#7c4dce
+	user("User")
+user:::actor
+user:::inferred
+	sendgrid("SendGrid")
+sendgrid:::external
+	stripe("Stripe")
+stripe:::external
+	subgraph sg_data ["Data stores"]
+	direction TB
+	db["db<br/>postgres:16"]
+db:::infra
+	redis["redis<br/>redis:7-alpine"]
+redis:::infra
+end
+	subgraph sg_runtime ["Application containers"]
+	direction TB
+	beat["beat<br/>build: ."]
+beat:::infra
+	web["web<br/>build: .<br/>ports 8000:8000"]
+web:::infra
+	worker["worker<br/>build: ."]
+worker:::infra
+end
+	web -->|"depends on, POSTGRES_HOST"| db
+	web -->|"depends on, CELERY_BROKER_URL"| redis
+	worker -->|"depends on, POSTGRES_HOST"| db
+	worker -->|"depends on, CELERY_BROKER_URL"| redis
+	beat -->|"depends on"| redis
+	user -->|"HTTP :8000"| web
+	worker -.->|"SDK"| sendgrid
+	web -.->|"SDK"| stripe
+	worker -.->|"SDK"| stripe

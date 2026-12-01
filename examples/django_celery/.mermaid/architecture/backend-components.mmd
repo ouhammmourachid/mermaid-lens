@@ -1,0 +1,96 @@
+---
+title: django_celery - backend components
+---
+flowchart LR
+	classDef app fill:#e8f1ff,color:#0b1f44,stroke:#3b6fd8
+	classDef async fill:#fdecef,color:#4a0d1b,stroke:#c2415d
+	classDef data fill:#fff4e0,color:#3d2800,stroke:#c98a1a
+	classDef external fill:#f4f4f5,color:#27272a,stroke:#71717a
+	sendgrid("SendGrid")
+sendgrid:::external
+	stripe("Stripe")
+stripe:::external
+	redis[["Redis (Celery broker)"]]
+redis:::async
+	postgresql[("PostgreSQL")]
+postgresql:::data
+	subgraph sg_mod_py ["(project root)"]
+	direction TB
+	mod_py_core["Core<br/>manage.py"]
+mod_py_core:::app
+end
+	subgraph sg_mod_py_apps_accounts ["apps/accounts/"]
+	direction TB
+	mod_py_apps_accounts_api["API<br/>views.py<br/>1 route(s)"]
+mod_py_apps_accounts_api:::app
+	mod_py_apps_accounts_models["Models<br/>models.py"]
+mod_py_apps_accounts_models:::data
+	mod_py_apps_accounts_routing["Routing<br/>urls.py<br/>1 route(s)"]
+mod_py_apps_accounts_routing:::app
+	mod_py_apps_accounts_schemas["Schemas<br/>serializers.py"]
+mod_py_apps_accounts_schemas:::app
+end
+	subgraph sg_mod_py_apps_notifications ["apps/notifications/"]
+	direction TB
+	mod_py_apps_notifications_tasks["Tasks<br/>tasks.py"]
+mod_py_apps_notifications_tasks:::async
+end
+	subgraph sg_mod_py_apps_orders ["apps/orders/"]
+	direction TB
+	mod_py_apps_orders_api["API<br/>views.py<br/>2 route(s)"]
+mod_py_apps_orders_api:::app
+	mod_py_apps_orders_models["Models<br/>models.py"]
+mod_py_apps_orders_models:::data
+	mod_py_apps_orders_routing["Routing<br/>urls.py<br/>2 route(s)"]
+mod_py_apps_orders_routing:::app
+	mod_py_apps_orders_schemas["Schemas<br/>serializers.py"]
+mod_py_apps_orders_schemas:::app
+	mod_py_apps_orders_services["Services<br/>services.py"]
+mod_py_apps_orders_services:::app
+end
+	subgraph sg_mod_py_apps_payments ["apps/payments/"]
+	direction TB
+	mod_py_apps_payments_api["API<br/>views.py<br/>1 route(s)"]
+mod_py_apps_payments_api:::app
+	mod_py_apps_payments_models["Models<br/>models.py"]
+mod_py_apps_payments_models:::data
+	mod_py_apps_payments_routing["Routing<br/>urls.py<br/>1 route(s)"]
+mod_py_apps_payments_routing:::app
+	mod_py_apps_payments_services["Services<br/>services.py"]
+mod_py_apps_payments_services:::app
+	mod_py_apps_payments_tasks["Tasks<br/>tasks.py"]
+mod_py_apps_payments_tasks:::async
+end
+	subgraph sg_mod_py_config ["config/"]
+	direction TB
+	mod_py_config_config["Config<br/>celery.py, settings.py, wsgi.py"]
+mod_py_config_config:::app
+	mod_py_config_routing["Routing<br/>urls.py<br/>3 route(s)"]
+mod_py_config_routing:::app
+end
+	mod_py_apps_accounts_schemas --> mod_py_apps_accounts_models
+	mod_py_apps_accounts_routing --> mod_py_apps_accounts_api
+	mod_py_apps_accounts_api --> mod_py_apps_accounts_models
+	mod_py_apps_accounts_api --> mod_py_apps_accounts_schemas
+	mod_py_apps_notifications_tasks --> mod_py_apps_orders_models
+	mod_py_apps_orders_schemas --> mod_py_apps_orders_models
+	mod_py_apps_orders_services --> mod_py_apps_orders_models
+	mod_py_apps_orders_services --> mod_py_apps_payments_services
+	mod_py_apps_orders_routing --> mod_py_apps_orders_api
+	mod_py_apps_orders_api --> mod_py_apps_orders_models
+	mod_py_apps_orders_api --> mod_py_apps_orders_schemas
+	mod_py_apps_orders_api --> mod_py_apps_orders_services
+	mod_py_apps_payments_models --> mod_py_apps_orders_models
+	mod_py_apps_payments_services --> mod_py_apps_payments_models
+	mod_py_apps_payments_services --> mod_py_apps_payments_tasks
+	mod_py_apps_payments_tasks --> mod_py_apps_notifications_tasks
+	mod_py_apps_payments_tasks --> mod_py_apps_payments_models
+	mod_py_apps_payments_tasks --> mod_py_apps_payments_services
+	mod_py_apps_payments_routing --> mod_py_apps_payments_api
+	mod_py_apps_payments_api --> mod_py_apps_payments_models
+	mod_py_apps_notifications_tasks -->|"SDK"| sendgrid
+	mod_py_apps_payments_services -->|"SDK"| stripe
+	mod_py_apps_payments_services -->|"enqueue"| redis
+	mod_py_apps_accounts_models -->|"ORM"| postgresql
+	mod_py_apps_orders_models -->|"ORM"| postgresql
+	mod_py_apps_payments_models -->|"ORM"| postgresql

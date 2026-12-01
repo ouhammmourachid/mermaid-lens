@@ -1,0 +1,13 @@
+{
+  // Next.js defaults
+  "compilerOptions": {
+    "target": "es2017",
+    "strict": true,
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+    },
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"]
+}

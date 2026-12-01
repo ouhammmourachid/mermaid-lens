@@ -1,0 +1,30 @@
+---
+title: django_celery - module dependencies
+---
+flowchart LR
+	classDef app fill:#e8f1ff,color:#0b1f44,stroke:#3b6fd8
+	subgraph sg_python_root ["(root) (python)"]
+	direction TB
+	py["(project root)<br/>1 file(s)"]
+py:::app
+end
+	subgraph sg_python_apps ["apps (python)"]
+	direction TB
+	py_apps_accounts["apps/accounts/<br/>5 file(s)"]
+py_apps_accounts:::app
+	py_apps_notifications["apps/notifications/<br/>2 file(s)"]
+py_apps_notifications:::app
+	py_apps_orders["apps/orders/<br/>6 file(s)"]
+py_apps_orders:::app
+	py_apps_payments["apps/payments/<br/>6 file(s)"]
+py_apps_payments:::app
+end
+	subgraph sg_python_config ["config (python)"]
+	direction TB
+	py_config["config/<br/>5 file(s)"]
+py_config:::app
+end
+	py_apps_notifications --> py_apps_orders
+	py_apps_orders --> py_apps_payments
+	py_apps_payments --> py_apps_notifications
+	py_apps_payments --> py_apps_orders
