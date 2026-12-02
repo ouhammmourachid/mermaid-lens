@@ -1,316 +1,488 @@
-# Mermaid-Py Architecture Intelligence (`mermaid-lens`)
+# mermaid-lens
 
-Persistent, evidence-backed architecture documentation and context retrieval for AI coding agents, built on
+**Design-first architecture for AI coding agents**, built on
 [mermaid-py](https://github.com/ouhammmourachid/mermaid-py).
 
-`mermaid-lens` analyses a software project **deterministically** (Python AST, JS/TS import analysis,
-framework-specific extractors, configuration parsing), writes a `.mermaid/` directory of Mermaid diagrams
-backed by a machine-readable manifest, and answers *"what do I need to read to work on X?"* without loading
-the whole codebase, or the whole `.mermaid/` directory, into an agent's context.
+Before building, a good developer draws a few diagrams: a C4 view of the system, the user journeys, the
+business rules, the lifecycle of anything with a status, the important sequences, and the data model.
+`mermaid-lens` keeps those diagrams in a `.mermaid/` folder in your repository. Its Claude Code skill
+(`/mermaid-lens`) makes the agent work the same way:
 
-- **Multiple perspectives:** system context, containers, backend/frontend components, infrastructure, ERD,
-  data flow, authentication, API request lifecycle, background jobs, per-domain workflows, module dependencies.
-- **Traceable:** every component and relationship records source file, line and symbol, the git revision and
-  timestamp of analysis, a confidence score and a verification level (VERIFIED / INFERRED / UNKNOWN).
-- **Context engine:** topic-based retrieval with progressive loading (index → diagrams/files → source
-  excerpts), size limits, JSON output, and an explicitly *estimated* token count. No LLM or API key needed.
-- **Incremental:** git-based change detection, regeneration of affected diagrams only, drift reports,
-  stale-reference cleanup.
-- **Claude Code skill:** `/project-architecture init | update | explain <topic> | status`.
-- **Offline by default:** analysis, validation and context retrieval never touch the network. SVG rendering
-  uses local mermaid-cli; mermaid.ink (through mermaid-py) is opt-in.
+- It **reads the design instead of exploring the code**, so it understands your app in one call (~2k tokens).
+- It **follows your app's rules** (`rules.md`): the things you would tell a new teammate on day one.
+- It **designs larger changes first**, as diagram changes you approve, with a generated test plan.
+- It **keeps the design current**: diagrams are merged after each feature and flagged when code moves on.
 
-> Relationship to mermaid-py: this package uses mermaid-py's public API (`FlowChart`, `Node`, `Link`, `Style`,
-> `ERDiagram`, `Entity`, `SequenceDiagram`, `Graph`, `Mermaid`) and does not modify it. It adds what
-> architecture docs need on top: a deterministic `FlowChart` subclass (stable class-definition order, nested
-> styles), safe id/label builders, an offline Mermaid validator and pluggable rendering backends.
+```
+your-app/
+└── .mermaid/
+    ├── overview.md      what the product is, who uses it, glossary, architecture in one paragraph
+    ├── rules.md         invariants: R1, R2, ... (returned with every task they apply to)
+    ├── c4/  journeys/  flows/  states/  sequences/  data/      small Mermaid diagrams
+    └── features/        proposals, decisions, test plans
+```
 
-## Installation
+---
+
+## Contents
+
+1. [Install](#1-install)
+2. [Set up a project (once)](#2-set-up-a-project-once)
+3. [Daily use in Claude Code](#3-daily-use-in-claude-code)
+4. [The feature workflow, step by step](#4-the-feature-workflow-step-by-step)
+5. [Writing a good design](#5-writing-a-good-design)
+6. [Viewing and sharing the design](#6-viewing-and-sharing-the-design)
+7. [Using the CLI without an agent](#7-using-the-cli-without-an-agent)
+8. [Configuration](#8-configuration)
+9. [Measuring the effect (benchmark)](#9-measuring-the-effect-benchmark)
+10. [Troubleshooting](#10-troubleshooting)
+11. [Reference](#11-reference)
+
+---
+
+## 1. Install
 
 ```bash
-# from a checkout of this repository
-pip install .            # or: pipx install .   /   pip install -e ".[dev]" for development
-
-mermaid-py --version     # console scripts: mermaid-py and mermaid-lens (identical)
+git clone <this repository> && cd mermaid-lens
+pip install .                       # or: pipx install .
+mermaid-py --version                # mermaid-lens 0.3.0
 ```
 
-Requirements: Python ≥ 3.9, `mermaid-py ≥ 0.9`, `PyYAML`. Optional, for local SVG rendering:
-`npm i -g @mermaid-js/mermaid-cli` (`mmdc`).
+(Not on PyPI yet. Once it is published, `pip install mermaid-lens` will do the same.)
 
-## Claude Code skill installation
+Requirements: Python ≥ 3.9. Dependencies (`mermaid-py`, `PyYAML`) are installed automatically.
+
+Then install the Claude Code skill, for all your projects or for one:
 
 ```bash
-mermaid-py install-skill                    # global: ~/.claude/skills/project-architecture
-mermaid-py install-skill --project .        # this project: ./.claude/skills/project-architecture
-mermaid-py install-skill --dest DIR         # any skills directory
+mermaid-py install-skill                          # -> ~/.claude/skills/mermaid-lens
+mermaid-py install-skill --project /path/to/app   # -> /path/to/app/.claude/skills/mermaid-lens
 ```
 
-Alternatively copy `skills/project-architecture/` into a `skills` directory yourself. Then, in Claude Code:
+Optional extras:
+
+| Tool | What it adds |
+|---|---|
+| graphify (`graphify-out/` in your repo) | The agent finds code faster; `context` includes graphify results automatically. |
+| `npm i -g @mermaid-js/mermaid-cli` | `mermaid-py render` writes SVG files locally, and `validate --strict` checks diagrams with the real Mermaid parser. |
+
+> The CLI is installed under two names, `mermaid-py` and `mermaid-lens`. They are identical.
+
+---
+
+## 2. Set up a project (once)
+
+Open Claude Code in your project and run:
 
 ```
-/project-architecture init
-/project-architecture explain payment retry
-/project-architecture update
-/project-architecture status
+/mermaid-lens init
 ```
 
-The skill is short. It tells Claude to retrieve context before exploring, to load diagrams progressively,
-to treat INFERRED/UNKNOWN facts and stale docs with suspicion, and to update after structural changes. Details
-live in `references/`, which Claude loads only when needed. Its `scripts/` call the installed engine (or a
-`mermaid-py` executable on PATH, e.g. from pipx).
+What happens:
 
-## Quick start
+1. **Scaffold and draft from code.** `mermaid-py init` creates `.mermaid/` and generates **draft diagrams**
+   from what it can read reliably:
+   - the **data model** (ERD) from Django, SQLAlchemy or Prisma models;
+   - **state machines** from status enums (Python `Enum`/`TextChoices`, Prisma `enum`, TypeScript unions);
+   - **C4 containers and context** from `docker-compose.yml` and your dependency files (Stripe, PostHog,
+     OpenAI… become external systems).
+2. **The agent reviews the drafts** and adds what code cannot say: the state transitions and who triggers
+   them, meaningful relation names, real container labels.
+3. **The agent writes the rest:** `overview.md` (with a glossary), 3-8 rules in `rules.md`, the key user
+   journeys, the business-rule flowcharts and the cross-system sequences.
+4. **It checks everything** (`validate`, `status`) and tells you what it drew and what it is unsure about.
+
+Then:
 
 ```bash
-cd your-project
-mermaid-py init                         # analyse + write .mermaid/ (renders SVGs if mmdc works)
-mermaid-py context "payment retry"      # what to read for a task
-# ... change code ...
-mermaid-py status                       # is the documentation stale?
-mermaid-py update                       # regenerate only what changed + drift report
+mermaid-py install-hooks     # recommended: see below
+mermaid-py view              # open .mermaid/rendered/view.html to look at the result
+git add .mermaid .claude && git commit -m "Add design (.mermaid)"
 ```
 
-## Example `.mermaid/` directory
+**Review two files yourself:** `.mermaid/rules.md` and the glossary in `.mermaid/overview.md`. They have
+the most influence on how the agent behaves, and you know your app's invariants better than any tool.
 
-Generated from the Django + PostgreSQL + Celery test fixture (`tests/fixtures/django_celery`); the full
-output is committed under [`examples/django_celery/.mermaid/`](examples/django_celery/.mermaid/index.md).
+### The hooks (recommended)
 
-```
-.mermaid/
-├── index.md                          LEVEL 1 index (stack, diagrams, modules, entry points, unknowns)
-├── manifest.json                     components, relations, diagrams, module→file and file→diagram maps
-├── config.json                       your settings (renderer, exclude globs, context budget)
-├── architecture/
-│   ├── system-context.mmd            users, the system, Stripe, SendGrid
-│   ├── containers.mmd                web / worker / beat / db / redis (docker-compose)
-│   ├── backend-components.mmd        each Django app split into API / Services / Models / Tasks roles
-│   └── infrastructure.mmd            compose services, volumes, CI pipeline
-├── data/
-│   ├── database-erd.mmd              User, Address, Product, Order, OrderItem, Payment
-│   └── data-flow.mmd
-├── workflows/
-│   ├── authentication.mmd            SimpleJWT token flow
-│   ├── api-lifecycle.mmd             POST /api/orders/checkout/ → place_order() → enqueue charge_payment
-│   ├── background-jobs.mmd           producers → Redis → Celery worker, retry policy, beat schedule
-│   └── payments.mmd                  per-domain workflow
-├── dependencies/
-│   └── module-dependencies.mmd
-├── rendered/                         SVG previews (same sub-paths)
-└── reports/
-    ├── generation-report.md          extractors, evidence, skipped diagrams and why, unknowns
-    └── architecture-drift.md
-```
+`mermaid-py install-hooks` adds two hooks to `.claude/settings.json` (existing settings are kept; running it
+twice is harmless):
 
-Frontend components were **not** generated for this project, and the reason is recorded instead of an empty
-diagram: "No frontend application (pages, UI components) was detected".
+- **Session start:** a short design primer (purpose, architecture, rules, list of diagrams, about 500
+  tokens) is added to every new session, so the agent starts oriented without spending a turn on it.
+- **After each edit:** when the agent edits a file that a diagram or rule describes, it gets one line like
+  *"src/lib/shipping.ts is described by flows/checkout-validation.mmd. Rules: R1 …"*. This happens once per
+  file per session, so it stays cheap.
 
-**API request lifecycle:** every step is backed by an AST call chain (view → service → `.delay()`):
+Use `--local` to write `.claude/settings.local.json` instead (not committed).
 
-![API lifecycle](examples/django_celery/.mermaid/rendered/workflows/api-lifecycle.svg)
+---
 
-**Background jobs:** producers, broker, worker, side effects, retry policy and the beat schedule:
+## 3. Daily use in Claude Code
 
-![Background jobs](examples/django_celery/.mermaid/rendered/workflows/background-jobs.svg)
+| You type | What the agent does |
+|---|---|
+| `/mermaid-lens explain checkout` | Answers from the design (`mermaid-py context "checkout"`), opens code only for details. |
+| `/mermaid-lens feature add express shipping` | Sizes the change, then follows the small or large path below. |
+| `/mermaid-lens sync` | After code changed outside the workflow: finds stale diagrams and updates them. |
+| `/mermaid-lens status` | Shows design health: invalid, stale or draft diagrams, open features. |
 
-**Backend components and ERD:**
+You don't always need the slash command. With the skill installed (and the hooks), asking normally
+("how does approval work?", "add a spending warning") is enough: the agent uses the design on its own.
 
-![Backend components](examples/django_celery/.mermaid/rendered/architecture/backend-components.svg)
+### Small change or large change?
 
-![ERD](examples/django_celery/.mermaid/rendered/data/database-erd.svg)
+The agent decides this first, because it decides how much ceremony is worth it.
 
-## Context retrieval
+- **Small:** stays inside one component. No new container, data field, state or external system.
+  *Example: rename a label, fix a validation message, adjust a query.*
+  The agent gets the context, implements, and if a diagram showed the old behaviour it edits the diagram and
+  runs `mermaid-py refresh <diagram>`. No proposal, no approval stop.
+- **Large:** anything else. *Example: a new fee, a new status, a new integration, a change across the web app
+  and the backend.* The agent designs it first and **stops for your approval** (next section).
 
-```
-$ mermaid-py context "payment retry"
-Architecture context for "payment retry" (level 2; django_celery @ 6b58dc16cb, analyzed 2026-12-01T13:14:27+00:00; fresh)
+---
 
-Relevant architecture:
-- .mermaid/workflows/payments.mmd: shows charge_payment, retry_failed_payments, Payment, apps/payments/ [30 verified / 0 inferred]
-- .mermaid/workflows/background-jobs.mmd: shows charge_payment, retry_failed_payments, apps/payments/, Stripe [18 verified / 0 inferred]
-- .mermaid/data/data-flow.mmd: shows charge_payment, retry_failed_payments, Payment, apps/payments/ [58 verified / 0 inferred]
-- .mermaid/workflows/api-lifecycle.mmd: shows charge_payment, Redis (Celery broker), POST /api/orders/checkout/, Django backend (config) [11 verified / 0 inferred]
+## 4. The feature workflow, step by step
 
-Relevant source:
-- apps/payments/tasks.py:11: task charge_payment (line 11); task retry_failed_payments (line 25); module apps/payments/
-- apps/payments/models.py:6: model Payment (line 6); module apps/payments/
-- docs/adr/0001-celery-for-payment-retries.md:1: decision 1. Use Celery for payment retries (line 1)
-- apps/payments/services.py:1: module apps/payments/; external Stripe (line 1)
-- config/settings.py:50: queue Redis (Celery broker) (line 50); scheduler Celery beat scheduler (line 51); app Django backend (config)
-- …
+For a large change, the agent works through five steps. You only take part in step 3.
 
-Related dependencies:
-- apps/notifications/: apps/payments/ imports it
-- apps/orders/: apps/payments/ imports it
+**1. Start.** One command creates the proposal and loads the context:
 
-Key facts:
-- retry_failed_payments enqueues charge_payment (delay) (apps/payments/tasks.py:27) [VERIFIED]
-- charge_payment uses Payment (reads/writes) (apps/payments/tasks.py:12) [VERIFIED]
-- charge_payment calls Stripe (SDK) (apps/payments/tasks.py:16) [VERIFIED]
-- POST /api/orders/checkout/ enqueues charge_payment (apps/payments/services.py:11) [VERIFIED]
-- …
-
-Decisions:
-- docs/adr/0001-celery-for-payment-retries.md: 1. Use Celery for payment retries
-
-Diagram workflows/background-jobs.mmd:   (the most relevant diagram that fits the budget, inlined)
-…
+```bash
+mermaid-py feature start "Express shipping"
 ```
 
-| Level | Flag | Loads |
+It creates `.mermaid/features/express-shipping/` with `design.md` and copies of the diagrams the feature
+affects (chosen automatically, or with `--from flows/checkout-validation.mmd`). It also prints the context:
+the rules that apply, the relevant diagrams, past decisions on the topic and where the code is.
+
+**2. Propose.** The agent edits the copied diagrams to show the new behaviour and fills `design.md`: goal,
+proposed design, **Decisions** (what was chosen, why, what was rejected), impact, implementation plan.
+
+**3. Review, then you approve.** The agent runs:
+
+```bash
+mermaid-py feature review express-shipping
+```
+
+and shows you the result:
+
+```
+REVIEW flows/checkout-validation.mmd: decision "Express chosen?" has 1 branch(es); show the "no"/error path too
+=== flows/checkout-validation.mmd
+-  price --> total[Display total = subtotal + shipping]
++  price --> express{Express chosen?}
++  express -->|yes| fee[Add express fee]
+...
+# Test plan: Express shipping
+- [ ] when "Express chosen?" is yes → Add express fee
+- [ ] transition Confirmed → Express on "express selected"
+- [ ] R1: Order totals are computed server-side in the order hooks
+```
+
+Read the diff the way you would read a design document. **Nothing is coded until you say yes.** If you want
+changes, say so; the agent revises the proposal and reviews again.
+
+**4. Implement.** The agent finds the code (code anchors, graphify, then search), implements, and writes the
+tests from the test plan.
+
+**5. Finish.** One command validates, records your approval, saves the test plan, merges the design and
+updates the index:
+
+```bash
+mermaid-py feature finish express-shipping --approved
+```
+
+Optionally, a pull-request description in design terms (goal, decisions, before/after diagrams, test plan):
+
+```bash
+mermaid-py feature pr express-shipping --out pr.md
+```
+
+GitHub renders the ` ```mermaid ` blocks, so reviewers see the design change, not only the code diff.
+
+The feature folder stays in `.mermaid/features/` as a record. The next time someone works on shipping, its
+**Decisions** come back in the context, so settled questions are not argued again.
+
+---
+
+## 5. Writing a good design
+
+The agent writes most of it, but these are the parts worth your attention.
+
+### Rules (`.mermaid/rules.md`)
+
+The invariants of your app. Short, checkable, 3-8 of them:
+
+```markdown
+## R1: Order totals are computed server-side in the order hooks
+- tags: order, total, price, fee, checkout
+- code: pb_hooks/orders.pb.js:createFull
+- why: the client total is display-only, so a tampered request cannot change what the shopper pays
+- scope: global
+```
+
+- `tags`: words that make the rule match a task.
+- `code`: where it is enforced (`path` or `path:symbol`).
+- `scope: global`: returned for every task, not just matching ones.
+
+Diagrams point at rules with `%% @rules: R1, R3`. The agent must respect every rule returned for its task,
+in the design, the code and the tests, and must ask you before breaking one.
+
+### Glossary (in `overview.md`)
+
+```markdown
+## Key concepts (glossary)
+- **COD** (aka: cash on delivery, cash, payment): the default payment method.
+- **Order** (aka: purchase, checkout, commande): a placed purchase; see `states/order.mmd`.
+```
+
+The `aka:` aliases are how `context` connects the words in a request ("cash", "commande") to the right
+diagrams. Add the words your users, your team and your code actually use, in every language you work in.
+`mermaid-py glossary` lists terms that appear in the design but are missing from the glossary
+(`--write` appends them to `.mermaid/glossary.md` for you to fill in).
+
+### Diagram metadata
+
+Every diagram starts with metadata in Mermaid comments (any renderer ignores them):
+
+```
+---
+title: Order lifecycle
+---
+%% @type: state
+%% @summary: Order statuses, the events that move an order and who triggers them
+%% @tags: order, status, cancel, delivery, cod
+%% @code: src/lib/customer-orders.ts:setStatus, src/app/(main)/account/orders
+%% @rules: R3
+%% @updated: 2026-12-01
+stateDiagram-v2
+  [*] --> Pending: shopper places order
+  Pending --> Confirmed: operator confirms by phone
+  ...
+```
+
+- `@summary` and `@tags` drive search, so be specific.
+- `@code` lists the files (or `file:function`) the diagram describes. It powers "where is the code",
+  `impact` and stale detection.
+- `@draft` marks a generated diagram nobody has reviewed yet. `mermaid-py refresh <path>` removes it.
+
+### Quality bar
+
+One concern per diagram, at most ~25 nodes, real names from your domain. Decisions show their "no" path,
+every state has a way out, and cross-system sequences show what happens on failure. `mermaid-py validate`
+checks syntax and adds **REVIEW** notes for these questions; fix them or leave them on purpose.
+
+### Diagram types
+
+| `mermaid-py new <type>` | Mermaid | Default path | Draw it for |
+|---|---|---|---|
+| `c4-context` | `C4Context` | `c4/context.mmd` | the system, its users and external systems (always) |
+| `c4-container` | `C4Container` | `c4/containers.mmd` | apps, APIs, databases, queues and how they talk (always) |
+| `c4-component` | `C4Component` | `c4/components-<name>.mmd` | the parts inside one container |
+| `deployment` | `C4Deployment` | `deployment/deployment.mmd` | where things run, when hosting matters |
+| `user-journey` | `journey` | `journeys/<name>.mmd` | each key user goal, with friction scores 1-5 |
+| `flowchart` | `flowchart` | `flows/<name>.mmd` | business rules, validation, pricing, permissions |
+| `state` | `stateDiagram-v2` | `states/<name>.mmd` | every entity with a status field |
+| `sequence` | `sequenceDiagram` | `sequences/<name>.mmd` | scenarios that cross systems (auth, payment, webhooks) |
+| `erd` | `erDiagram` | `data/erd.mmd` | the persistent data model |
+| `class` | `classDiagram` | `data/domain-model.mmd` | domain objects with behaviour |
+
+### A complete example
+
+[`examples/acme-shop/.mermaid/`](examples/acme-shop/.mermaid/index.md) is the reference design of a fictional
+mobile-first store: 9 diagrams, 3 rules, a glossary with aliases, and a feature proposal with decisions.
+
+| C4 containers | Checkout journey |
+|---|---|
+| ![containers](examples/acme-shop/.mermaid/rendered/c4/containers.svg) | ![journey](examples/acme-shop/.mermaid/rendered/journeys/checkout.svg) |
+
+| Order lifecycle | Place-order sequence |
+|---|---|
+| ![order](examples/acme-shop/.mermaid/rendered/states/order.svg) | ![sequence](examples/acme-shop/.mermaid/rendered/sequences/place-order.svg) |
+
+Try it:
+
+```bash
+cd examples/acme-shop
+mermaid-py context "add a cash on delivery fee"
+mermaid-py feature review cod-fee
+mermaid-py view
+```
+
+---
+
+## 6. Viewing and sharing the design
+
+| Command | Result |
+|---|---|
+| `mermaid-py view` | `.mermaid/rendered/view.html`: one page with the overview, rules, every diagram rendered, and the features. Diagrams stay in the page; nothing is uploaded. |
+| `mermaid-py view --mermaid-js path/to/mermaid.min.js` | The same, fully offline (the library is embedded). Without it, the page loads only the Mermaid library from a CDN. `node_modules/mermaid` is used automatically if present. |
+| `mermaid-py feature pr <slug>` | A pull-request description with before/after diagrams. |
+| `mermaid-py render` | SVG files in `.mermaid/rendered/` (needs mermaid-cli). |
+| GitHub / GitLab | Both render ` ```mermaid ` blocks, so PR descriptions and markdown docs show the diagrams. |
+
+`render --renderer ink` uses the public mermaid.ink service and **uploads diagram text**. It is never used
+unless you ask for it.
+
+---
+
+## 7. Using the CLI without an agent
+
+Everything the agent does is a plain command, so you can use the design yourself or in CI.
+
+**Understand**
+
+```bash
+mermaid-py context "refund an order"           # rules, diagrams, decisions, code anchors for a topic
+mermaid-py context "refund" --level 1          # overview + index only
+mermaid-py context "refund" --level 3          # every relevant diagram in full
+mermaid-py impact src/lib/shipping.ts          # which diagrams, rules and open features describe this file
+mermaid-py impact createFull                   # ... or this function
+mermaid-py impact --changed                    # ... or everything changed in your working tree
+```
+
+**Maintain**
+
+```bash
+mermaid-py status                              # health: invalid, stale, drafts, missing metadata, features
+mermaid-py validate                            # syntax + REVIEW notes (add --strict for the real parser)
+mermaid-py new sequence refund --summary "..." --tags "refund, payment" --code "src/refunds.py:refund"
+mermaid-py refresh sequences/refund.mmd        # after editing a diagram by hand
+mermaid-py draft --dry-run                     # what would be generated from the code now
+mermaid-py index                               # rebuild index.md and manifest.json
+```
+
+**In CI** (fail the build when the design is broken or out of date):
+
+```bash
+mermaid-py validate && mermaid-py status --check
+```
+
+---
+
+## 8. Configuration
+
+`.mermaid/config.json`:
+
+| Key | Default | Meaning |
 |---|---|---|
-| 1 | `--level 1` | `.mermaid/index.md` + best matches |
-| 2 | default | diagrams, files (with lines), dependencies, key facts, decisions, gaps, one small diagram inline |
-| 3 | `--level 3` | level 2 + source excerpts around the evidence lines |
+| `system_name` | folder name | Name used in titles and the primer. |
+| `context_max_chars` | `8000` | Size budget of `context` output (about 2k tokens). |
+| `context_graphify` | `true` | Include `graphify query` results in `context` when `graphify-out/` exists. |
+| `check_code_refs` | `true` | Flag diagrams as STALE when their `@code` files change. |
+| `renderer` | `"auto"` | `render` backend: `auto` (local mermaid-cli only), `mmdc`, `ink`, `none`. |
 
-Options: `--json`, `--max-chars N` (default 6000), `--limit N`, `--tokens` (≈ characters ÷ 4, clearly
-labelled as an estimate, not Claude's tokenizer). Only `manifest.json` is read; the project is not re-analysed.
+---
 
-## CLI reference
+## 9. Measuring the effect (benchmark)
+
+Does the skill pay off on **your** codebase? `bench/run.py` runs the same tasks with and without the skill
+in headless Claude Code sessions, on copies of your repository (the original is never touched), and reports
+the median cost, tokens, turns and duration, plus whether your tests passed.
+
+```bash
+cp bench/tasks.example.yaml my-tasks.yaml        # write 3-6 tasks for your app: questions, small, feature
+python bench/run.py --repo ~/code/myapp --tasks my-tasks.yaml --runs 3 --dry-run   # plan only, free
+python bench/run.py --repo ~/code/myapp --tasks my-tasks.yaml --runs 3
+python bench/run.py --report bench/results/<timestamp>                              # print a report again
+```
+
+The repository must already have a `.mermaid/` design (the one-time `init` is not part of the comparison).
+**This costs real money:** a feature task is roughly $3-4 per run. Use at least 3 runs, because a single
+run varies by about ±10%.
+
+---
+
+## 10. Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `mermaid-py: command not found` in Claude Code | Install it into the environment on Claude Code's `PATH`. The skill can also fall back to `python3 scripts/mermaid_py.py` inside the skill folder. |
+| `context` returns the wrong diagrams | Add `aka:` aliases to the glossary and sharper `@tags`/`@summary`; run `mermaid-py glossary`. |
+| A diagram is marked STALE | Its `@code` files changed. Check whether the behaviour changed, update the diagram, `mermaid-py refresh <path>`. Use `/mermaid-lens sync` for many. |
+| Drafts look noisy | They are starting points. Delete what does not matter, or `mermaid-py init --no-draft`. `draft` never overwrites a diagram without `@draft`. |
+| `validate` shows REVIEW notes | They are design questions, not errors. Fix them or leave them on purpose; `--review-strict` makes them fail. |
+| `render` says no renderer | Install mermaid-cli, or use `mermaid-py view` (browser rendering, no install). |
+| Hooks do nothing | Restart Claude Code after `install-hooks`; check `.claude/settings.json`; `mermaid-py prime` should print the primer. |
+
+---
+
+## 11. Reference
+
+### All commands
 
 | Command | Purpose |
 |---|---|
-| `mermaid-py init [project_path]` | analyse and create `.mermaid/` (`--renderer auto\|mmdc\|ink\|none`, `--no-render`, `--force`, `--dry-run`, `--exclude GLOB`, `--json`) |
-| `mermaid-py update [project_path]` | git-aware incremental update + drift report (`--full` to regenerate without changes) |
-| `mermaid-py context "topic" [project_path]` | context package (`--level 1/2/3`, `--json`, `--max-chars`, `--limit`, `--tokens`) |
-| `mermaid-py status [project_path]` | freshness report (`--check` exits 1 when stale, `--brief`, `--quiet-if-fresh`, `--json`) |
-| `mermaid-py validate [project_path]` | structural validation of every diagram (`--strict` also parses with a real Mermaid renderer) |
-| `mermaid-py render [project_path]` | (re-)render SVGs (`--renderer`, `--only DIAGRAM`) |
-| `mermaid-py analyze [project_path]` | print detected stack/components without writing (`--json`) |
-| `mermaid-py install-skill` | install the Claude Code skill (`--project PATH`, `--dest DIR`, `--force`) |
+| `init [path] [--name NAME] [--no-draft]` | Create `.mermaid/` (overview and rules templates, config, index) and draft diagrams from code. Never overwrites. |
+| `draft [path] [--force] [--dry-run]` | (Re)generate drafts: ERD, states, C4. `--force` replaces only unreviewed drafts. |
+| `context "topic" [path] [--level 1/2/3] [--no-graphify] [--no-overview] [--json] [--tokens]` | Everything relevant to a task, within a size budget. |
+| `feature start "<name>" [--from DIAGRAM...] [--no-context]` | Create a proposal and print the context. |
+| `feature review <slug>` | TODOs, invalid diagrams, REVIEW notes, diff, test plan. |
+| `feature finish <slug> --approved` | Validate, approve, write `tests.md`, merge, re-index. |
+| `feature tests <slug>` / `feature pr <slug> [--out FILE]` | Test plan / pull-request description. |
+| `feature new\|diff\|approve\|reject\|merge <slug>`, `feature list` | The individual steps. |
+| `impact <file\|file:symbol\|symbol>... [--changed] [--json]` | Code → design. `--hook` is the PostToolUse mode. |
+| `refresh [diagram...]` | Stamp `@updated`, clear `@draft`, validate, index (default: diagrams changed in git). |
+| `status [path] [--check] [--brief] [--json]` | Design health. |
+| `validate [path] [--strict] [--no-review] [--review-strict] [--json]` | Syntax and design review. |
+| `glossary [path] [--write]` | Terms missing from the glossary. |
+| `new <type> [name] [--summary --tags --code --title --path] [--feature SLUG]` | Create a diagram from a template. |
+| `types` | The diagram catalog. |
+| `index [path]` | Rebuild `index.md` and `manifest.json`. |
+| `view [path] [--out FILE] [--mermaid-js FILE]` | One HTML page with the whole design. |
+| `render [path] [--renderer auto\|mmdc\|ink\|none] [--only DIAGRAM]` | SVG previews. |
+| `prime [--max-chars N]` | The session primer (used by the hook). |
+| `install-hooks [--project PATH] [--local]` | Install the SessionStart and PostToolUse hooks. |
+| `install-skill [--project PATH \| --dest DIR] [--force]` | Install the Claude Code skill. |
 
-Exit codes: `0` success, `1` validation failure / stale with `--check`, `2` usage error (missing path,
-not initialised).
+### `.mermaid/` layout
 
-## Supported frameworks
-
-Every entry below is covered by fixture-based tests (`tests/fixtures/`):
-
-| Area | What is extracted |
-|---|---|
-| **Python** | modules & import graph (AST), entry points, console scripts, tests, SDK integrations, `boto3.client()`, literal HTTP URLs |
-| **Django + DRF** | settings (incl. split settings), installed apps, middleware, DATABASES/CACHES, models with abstract inheritance and FK/O2O/M2M (incl. `settings.AUTH_USER_MODEL`), URLconf tree + `include()`, DRF routers, view HTTP methods, SimpleJWT/token/session auth |
-| **Celery** | broker, tasks + retry options, `.delay()`/`.apply_async()`/`send_task` call sites, beat schedule, worker/beat containers |
-| **FastAPI** | apps, nested `APIRouter` prefixes, routes, `Depends` chains, OAuth2/bearer/API-key schemes, JWT, `BackgroundTasks` |
-| **SQLAlchemy / SQLModel** | 2.0 `Mapped` and legacy `Column` models, foreign keys, relationships, database URL |
-| **JavaScript / TypeScript, Node.js** | import graph (tsconfig paths, index files, workspaces), Express routers + mounts, JWT middleware, BullMQ |
-| **Next.js** | App/Pages Router pages, route handlers & methods, route groups, middleware matchers, NextAuth providers/adapter, `fetch('/api/…')` links |
-| **Prisma** | datasource, models, `@relation` foreign keys, client usage |
-| **PostgreSQL** (and MySQL/SQLite/Mongo/Redis) | from ORM config, driver dependencies, connection URLs, Prisma provider, compose images |
-| **Docker** | Dockerfiles, compose services/roles, `depends_on`, env URL links (host only, never values), volumes, ports, nginx `proxy_pass` |
-| **AWS** | Terraform resources + references, Serverless, CloudFormation/SAM, CDK constructs, boto3 / `@aws-sdk` clients |
-| **CI/CD** | GitHub Actions, GitLab CI (test/lint/build/publish/deploy/migrate stages). Jenkins, CircleCI, Azure and Bitbucket are detected only |
-| **ADRs** | `docs/adr`, `docs/decisions`, `adr/` … linked to the components they mention |
-
-Other languages (Go, Rust, Java, Ruby, PHP, C#) are counted and reported as UNKNOWN, never guessed at.
-New technologies plug in by subclassing `mermaid_lens.extractors.base.Extractor`.
-
-## Diagrams supported
-
-| Diagram | Mermaid type | Generated when |
-|---|---|---|
-| `architecture/system-context.mmd` | flowchart | external systems detected |
-| `architecture/containers.mmd` | flowchart | compose services or ≥2 deployable units |
-| `architecture/backend-components.mmd` (+ `architecture/backend/<module>.mmd` when large) | flowchart | backend modules |
-| `architecture/frontend-components.mmd` | flowchart | frontend pages/modules |
-| `architecture/infrastructure.mmd` | flowchart | Docker / cloud / CI config |
-| `data/database-erd.mmd` (+ `data/erd/<domain>.mmd` when >25 entities) | erDiagram | ORM models |
-| `data/data-flow.mmd` | flowchart | models or queues with routes/tasks |
-| `workflows/authentication.mmd` | sequenceDiagram | auth mechanism |
-| `workflows/api-lifecycle.mmd` | sequenceDiagram | HTTP routes |
-| `workflows/background-jobs.mmd` | sequenceDiagram | tasks or queues |
-| `workflows/<domain>.mmd` | flowchart | a domain with routes plus ≥2 of models/tasks/integrations/enqueues |
-| `dependencies/module-dependencies.mmd` (+ per top-level dir when large) | flowchart | ≥2 modules with imports |
-
-Diagrams are capped at 40 nodes / 80 edges. Large views are **split** by module or domain. If anything
-still has to be dropped, a note says so.
-
-## Evidence and verification
-
-- **VERIFIED**: read directly from source or configuration (an import, a `ForeignKey`, a compose
-  `depends_on`, a call chain visible in the AST). Solid lines.
-- **INFERRED**: derived from relationships or conventions (a `fetch('/api/x')` string matched to a route, an
-  ADR mentioning a module, framework behaviour such as "returns a JWT"). Dashed nodes, dotted arrows,
-  "(inferred)" in sequence diagrams.
-- **UNKNOWN**: the analysis could not tell (unparsable file, dynamic configuration, unsupported language).
-  Listed in `index.md` and the generation report.
-
-Route handlers are traced through their AST call chain (depth 2). "POST /checkout enqueues charge_payment"
-is therefore only VERIFIED when the call path actually exists. A function merely *passed* to
-`background_tasks.add_task` is not counted as called during the request.
-
-## Incremental updates and drift
-
-`mermaid-py update`:
-
-1. detects changed files since the recorded git revision: committed, staged, unstaged, untracked, renames
-   and deletions. Outside git it compares recorded content hashes;
-2. maps them to affected modules and diagrams through the manifest's file/module/diagram index;
-3. re-analyses (fast and local) and regenerates diagrams in memory;
-4. writes **only diagrams whose content changed**. Others stay byte-identical, unchanged SVGs are not
-   re-rendered, obsolete diagrams are removed, and references to deleted or renamed files are dropped;
-5. writes `reports/architecture-drift.md`: changed files, affected modules, predicted vs. actual changed
-   diagrams, and components/relationships added or removed.
-
-`mermaid-py status --check` is suitable for CI.
-
-## Rendering backends and privacy
-
-| Backend | Behaviour |
-|---|---|
-| `auto` (default) | local `mmdc` if it actually runs; otherwise rendering is skipped with a hint |
-| `mmdc` | local mermaid-cli. `MERMAID_LENS_MMDC` overrides the command; `MERMAID_LENS_PUPPETEER_CONFIG` passes `-p` |
-| `ink` | mermaid-py's `Mermaid` class → mermaid.ink, or a self-hosted instance via `MERMAID_INK_SERVER`. **Uploads diagram text**, so it is never chosen automatically |
-| `none` | no rendering |
-
-## File safety
-
-The tool only overwrites or deletes files it generated (recorded with their hash in
-`manifest.json → generated_files`) and only while they are unmodified. Hand-edited diagrams and files it did
-not create are kept and reported unless you pass `--force`. `.mermaid/notes/` and `.mermaid/config.json` are
-never written after creation. Environment variable *values* (which can contain credentials) are never
-recorded; only variable names and target hosts are.
-
-## Optional Claude Code hooks (off by default)
-
-`skills/project-architecture/templates/hooks.example.json` adds a SessionStart and a PostToolUse (Write/Edit)
-hook. Both run `mermaid-py status --brief --quiet-if-fresh`, a cheap hash check that prints one line only when
-docs are stale and never regenerates anything. Merge it into `.claude/settings.json` if you want it.
-
-## Python API
-
-```python
-from mermaid_lens import analyze_project, init_docs, update_docs, get_context, project_status
-
-result = analyze_project("path/to/project")           # ArchitectureModel + evidence, no writes
-report = init_docs("path/to/project", renderer="none")
-pkg = get_context("payment retry", "path/to/project", level=2)
-print(pkg.text, pkg.token_estimate)
+```
+.mermaid/
+├── overview.md            purpose, actors, glossary (aka: aliases), architecture, key flows, constraints, code map
+├── rules.md               invariants R1, R2, ...
+├── glossary.md            optional extra glossary
+├── index.md               generated: every diagram with its summary
+├── manifest.json          generated: machine-readable index
+├── config.json            settings (section 8)
+├── c4/                    context.mmd, containers.mmd, components-<container>.mmd
+├── journeys/  flows/  states/  sequences/  data/  deployment/
+├── features/<slug>/       design.md, proposed diagrams, tests.md, _before/ (pre-merge snapshot)
+├── rendered/              SVGs and view.html
+└── notes/                 yours; never touched
 ```
 
-## Development
+### Python API
+
+```python
+from mermaid_lens import get_context, impact, project_status, start_feature, finish_feature
+
+pkg = get_context("cash on delivery fee", "path/to/app")
+print(pkg.text, pkg.rules, pkg.token_estimate)
+print(impact("path/to/app", ["src/lib/shipping.ts"])[0].to_dict())
+```
+
+Also exported: `scan`, `write_index`, `new_feature`, `merge_feature`, `check_design`, `feature_test_plan`,
+`write_drafts`, `validate_script`, `TYPES`.
+
+### Development
 
 ```bash
 pip install -e ".[dev]"
-pytest                                        # 110 tests, offline
-MERMAID_LENS_NETWORK_TESTS=1 pytest -k real_mermaid   # also parse every fixture diagram with real Mermaid (mermaid.ink)
+pytest                                            # offline suite
+MERMAID_LENS_NETWORK_TESTS=1 pytest -m network    # also parse templates with real Mermaid (uses mermaid.ink)
 ```
 
-Fixtures: `tests/fixtures/django_celery` (Django + PostgreSQL + Celery), `nextjs_ts` (Next.js + TypeScript +
-Prisma + NextAuth), `fastapi_pg` (FastAPI + SQLAlchemy + PostgreSQL), `docker_multiservice` (nginx + Express +
-BullMQ + Python worker + Postgres + Redis + Terraform + GitLab CI).
+The earlier code-analysis engine (v0.1) is kept at the git tag `analyzer-v0.1`.
 
-## Limitations
+### Limitations
 
-- Static analysis only: dynamic imports, DI containers, reflection, string-built URLs, plugin registries and
-  monkey-patching are invisible. They are reported as gaps, not guessed.
-- JS/TS is analysed with a comment/string-aware lexer and regexes rather than a full parser (tree-sitter is
-  not required). Unusual syntax can be missed.
-- Call-chain tracing is Python-only and limited to depth 2. JS/TS route-level relations come from module
-  imports and Prisma usage.
-- Only ORM models appear in ERDs; raw SQL schemas and migrations are not modelled.
-- Re-analysis on `update` is full (it is fast and deterministic). Writing, validation by renderer and
-  rendering are incremental.
-- Context retrieval is lexical with a small synonym table, not semantic search. Name the feature, model,
-  route or task you care about.
-- `mermaid-py` is also the name of the library's distribution. This package installs a `mermaid-py`
-  *command* (plus the `mermaid-lens` alias), and the library itself ships no CLI, so there is no clash today.
+- The tools check syntax, metadata and design heuristics, not whether a diagram is **true**. Review proposals
+  before approving them.
+- Drafts read code structure only (models, enums, compose, dependency files). Transitions, relation meaning
+  and business rules still come from the agent and you; unusual model patterns may be missed.
+- Search is keyword-based (titles, tags, summaries, labels, glossary aliases). Good tags and aliases matter.
+- STALE is a signal that files changed, not proof that the design is wrong.
+- Mermaid still labels its C4 syntax experimental; C4 layouts are automatic.

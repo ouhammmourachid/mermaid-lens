@@ -1,0 +1,17 @@
+---
+title: Login sequence
+---
+%% @type: sequence
+%% @summary: Phone/email login against PocketBase auth and how the session is kept
+%% @tags: auth, login, session, account, pocketbase
+%% @code: src/contexts/auth-context.tsx
+%% @updated: 2026-12-01
+sequenceDiagram
+  actor S as Shopper
+  participant W as Web app
+  participant PB as PocketBase auth
+  S->>W: Submit login form
+  W->>PB: authWithPassword
+  PB-->>W: Token and user record
+  W->>W: Store auth in auth context
+  W-->>S: Redirect to account

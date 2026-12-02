@@ -1,0 +1,7 @@
+{
+  "renderer": "auto",
+  "context_max_chars": 8000,
+  "system_name": "Acme Wear",
+  "check_code_refs": false,
+  "_note": "Design-only example: @code paths refer to an imaginary codebase, so staleness checks are off."
+}

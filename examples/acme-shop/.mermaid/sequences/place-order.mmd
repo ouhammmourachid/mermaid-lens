@@ -1,0 +1,27 @@
+---
+title: Place order sequence
+---
+%% @type: sequence
+%% @summary: Technical sequence when the checkout form is submitted, including server-side totals
+%% @tags: checkout, order, create-full, pocketbase, hooks, analytics, total
+%% @code: src/app/(main)/checkout/page.tsx, src/services
+%% @rules: R1, R3
+%% @updated: 2026-12-01
+sequenceDiagram
+  actor S as Shopper
+  participant W as Web app (checkout)
+  participant H as Order hooks
+  participant DB as PocketBase DB
+  participant P as PostHog / Meta
+  S->>W: Place order
+  W->>W: Validate form, compute display total
+  W->>H: POST /api/orders/create-full (items, city, payment)
+  H->>DB: Find recent order by phone
+  alt recent order exists
+    H->>DB: Append items, recompute total_price
+  else new order
+    H->>DB: Create order, total_price = items subtotal
+  end
+  H-->>W: Order id
+  W->>P: order_completed, Purchase
+  W-->>S: Success modal

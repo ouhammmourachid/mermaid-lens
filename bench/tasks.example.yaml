@@ -1,0 +1,41 @@
+# Benchmark tasks for bench/run.py. Copy this file, write tasks for YOUR repository, then:
+#   python bench/run.py --repo /path/to/app --tasks my-tasks.yaml --runs 3
+# Three kinds, because the skill helps them differently:
+#   question  - understand/explain; nothing is edited (diagrams should answer these cheaply)
+#   small     - a change inside one component (light mode: no proposal)
+#   feature   - crosses containers, adds state/data (full design -> approve -> implement flow)
+runs: 3
+max_turns: 120
+timeout_s: 3600
+# model: claude-sonnet-5-5        # optional; default is the CLI default
+# keep_work: true                 # keep each run's working copy for diffing
+# allowed_tools: [...]            # default: read/edit tools + mermaid-py, graphify, python, pytest, npm test
+# variants:                       # default: baseline (no design, no skill) vs skill (design + skill + hooks)
+#   baseline: {design: false, skill: false, hooks: false, prefix: ""}
+#   skill: {design: true, skill: true, hooks: true, prefix: "Use the mermaid-lens skill first. "}
+
+tasks:
+  - id: q-approval
+    kind: question
+    prompt: >-
+      How does a change proposed by the system get approved and executed? Name the states, who triggers each
+      transition and where in the code it happens. Do not edit files.
+
+  - id: q-data
+    kind: question
+    prompt: >-
+      Which entities store spending data and how are they related? Answer with entity names and fields.
+      Do not edit files.
+
+  - id: small-label
+    kind: small
+    prompt: >-
+      Rename the "Daily check" label in the overview page to "Daily review" in every language. Keep tests green.
+    check: "python3 -m pytest -q -x"
+
+  - id: feature-spend-warning
+    kind: feature
+    prompt: >-
+      Add an early warning when an ad account reaches 80% of its monthly spending limit: one email per month and
+      a banner on the overview page; nothing is paused. The user pre-approves the design. Add tests.
+    check: "python3 -m pytest -q -x"

@@ -1,0 +1,24 @@
+---
+title: Acme Wear containers
+---
+%% @type: c4-container
+%% @summary: The Next.js web app, the PocketBase backend and its order hooks, and external services
+%% @tags: nextjs, pocketbase, hooks, orders, analytics, architecture
+%% @code: src/app, src/lib/pocketbase.ts
+%% @updated: 2026-12-01
+C4Container
+  title Acme Wear containers
+  Person(shopper, "Shopper")
+  System_Boundary(acme, "Acme Wear") {
+    Container(web, "Web app", "Next.js App Router, React", "Pages, cart and checkout UI, i18n + RTL")
+    Container(hooks, "Order hooks", "PocketBase JS hooks", "create-full, merge, totals, my/orders")
+    ContainerDb(pbdb, "PocketBase DB", "SQLite", "Users, products, orders, carts")
+  }
+  System_Ext(posthog, "PostHog", "Analytics")
+  System_Ext(meta, "Meta Pixel", "Attribution")
+  Rel(shopper, web, "Uses", "HTTPS")
+  Rel(web, pbdb, "Reads catalog, auth", "PocketBase SDK")
+  Rel(web, hooks, "Places orders", "POST /api/orders/create-full")
+  Rel(hooks, pbdb, "Writes orders, computes totals")
+  Rel(web, posthog, "Events")
+  Rel(web, meta, "Purchase events")

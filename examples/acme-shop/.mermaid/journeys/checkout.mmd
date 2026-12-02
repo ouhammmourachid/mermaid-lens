@@ -1,0 +1,24 @@
+---
+title: Checkout journey
+---
+%% @type: user-journey
+%% @summary: How a shopper goes from a product seen in an ad to a placed cash-on-delivery order
+%% @tags: checkout, cart, order, cod, shipping, mobile, ads
+%% @code: src/app/(main)/checkout, src/app/(main)/cart
+%% @rules: R2
+%% @updated: 2026-12-01
+journey
+  section Discover
+    Tap ad and land on product: 3: Shopper
+    Pick size and colour: 4: Shopper
+  section Cart
+    Add to cart: 5: Shopper
+    Review cart and subtotal: 4: Shopper
+  section Checkout
+    Enter phone and city: 3: Shopper
+    See shipping price: 3: Shopper, Web app
+    Choose cash on delivery: 5: Shopper
+    Place order: 4: Shopper, Web app
+  section After order
+    See confirmation: 5: Shopper
+    Receive call from operator: 4: Shopper, Operator

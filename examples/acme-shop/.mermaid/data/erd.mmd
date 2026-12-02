@@ -1,0 +1,38 @@
+---
+title: Data model
+---
+%% @type: erd
+%% @summary: PocketBase collections for users, products, orders and their relations
+%% @tags: data, order, product, user, collection, cart
+%% @code: src/types
+%% @updated: 2026-12-01
+erDiagram
+  USER ||--o{ ORDER : places
+  ORDER ||--|{ ORDER_ITEM : contains
+  PRODUCT ||--o{ ORDER_ITEM : "ordered as"
+  COLLECTION ||--o{ PRODUCT : groups
+  USER {
+    string id PK
+    string phone
+    string city
+  }
+  ORDER {
+    string id PK
+    string user FK
+    string status
+    number total_price
+    string payment_method
+    string city
+  }
+  ORDER_ITEM {
+    string id PK
+    string order FK
+    string product FK
+    number quantity
+    string size
+  }
+  PRODUCT {
+    string id PK
+    string name
+    number price
+  }

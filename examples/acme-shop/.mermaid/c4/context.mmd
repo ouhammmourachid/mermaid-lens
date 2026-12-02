@@ -1,0 +1,23 @@
+---
+title: Acme Wear system context
+---
+%% @type: c4-context
+%% @summary: Who uses the store and which external systems it depends on
+%% @tags: system, shopper, operator, pocketbase, analytics, courier
+%% @code: src/lib/pocketbase.ts
+%% @updated: 2026-12-01
+C4Context
+  title Acme Wear system context
+  Person(shopper, "Shopper", "Browses and orders on a phone, often from an ad")
+  Person(operator, "Store operator", "Confirms, ships and cancels orders")
+  System(store, "Acme Wear web store", "Catalog, cart, checkout, account")
+  System_Ext(pb, "PocketBase", "Auth, catalog, orders, cart (hosted)")
+  System_Ext(posthog, "PostHog", "Product analytics")
+  System_Ext(meta, "Meta Pixel", "Ad attribution")
+  Person_Ext(courier, "Courier", "Delivers and collects cash")
+  Rel(shopper, store, "Browses and orders", "HTTPS")
+  Rel(store, pb, "Reads/writes data", "HTTPS/JSON")
+  Rel(operator, pb, "Manages orders", "Admin UI")
+  Rel(store, posthog, "Sends events")
+  Rel(store, meta, "Sends purchase events")
+  Rel(operator, courier, "Hands over parcels")

@@ -1,0 +1,542 @@
+{
+ "schema_version": 2,
+ "generator": "mermaid-lens",
+ "diagrams": [
+  {
+   "path": "c4/components-web.mmd",
+   "title": "Web app components",
+   "type": "c4-component",
+   "summary": "Main components inside the Next.js web app and how checkout depends on them",
+   "tags": [
+    "nextjs",
+    "components",
+    "cart",
+    "checkout",
+    "auth",
+    "i18n"
+   ],
+   "code": [
+    "src/app/(main)",
+    "src/contexts",
+    "src/lib"
+   ],
+   "updated": "2026-12-01",
+   "rules": [],
+   "draft": null,
+   "labels": [
+    "Web app",
+    "Pages",
+    "App Router",
+    "Product, cart, checkout, account",
+    "Cart context",
+    "React context",
+    "Cart items, subtotal, persistence",
+    "Auth context",
+    "Session, profile, phone",
+    "Checkout form",
+    "Client component",
+    "Address, city, payment method, summary",
+    "Shipping rules",
+    "lib",
+    "City zone to shipping price",
+    "Translations",
+    "JSON + provider",
+    "ar (RTL), fr, en",
+    "PocketBase",
+    "Backend",
+    "Reads/updates",
+    "Reads items, subtotal",
+    "Prefills profile",
+    "Price by city",
+    "Places order",
+    "create-full",
+    "Translates"
+   ],
+   "valid": true,
+   "issues": [],
+   "sha256": "f669dfe76f1bae7b39dd1b9498f179ad92c25913f2bab6834f4ff0105e5e794c",
+   "chars": 1159
+  },
+  {
+   "path": "c4/containers.mmd",
+   "title": "Acme Wear containers",
+   "type": "c4-container",
+   "summary": "The Next.js web app, the PocketBase backend and its order hooks, and external services",
+   "tags": [
+    "nextjs",
+    "pocketbase",
+    "hooks",
+    "orders",
+    "analytics",
+    "architecture"
+   ],
+   "code": [
+    "src/app",
+    "src/lib/pocketbase.ts"
+   ],
+   "updated": "2026-12-01",
+   "rules": [],
+   "draft": null,
+   "labels": [
+    "Shopper",
+    "Acme Wear",
+    "Web app",
+    "Next.js App Router, React",
+    "Pages, cart and checkout UI, i18n + RTL",
+    "Order hooks",
+    "PocketBase JS hooks",
+    "create-full, merge, totals, my/orders",
+    "PocketBase DB",
+    "SQLite",
+    "Users, products, orders, carts",
+    "PostHog",
+    "Analytics",
+    "Meta Pixel",
+    "Attribution",
+    "Uses",
+    "HTTPS",
+    "Reads catalog, auth",
+    "PocketBase SDK",
+    "Places orders",
+    "POST /api/orders/create-full",
+    "Writes orders, computes totals",
+    "Events",
+    "Purchase events"
+   ],
+   "valid": true,
+   "issues": [],
+   "sha256": "294e58a766d5da525c6a6e6f1e373d566ac05b810899fffa430c50b94631f362",
+   "chars": 1066
+  },
+  {
+   "path": "c4/context.mmd",
+   "title": "Acme Wear system context",
+   "type": "c4-context",
+   "summary": "Who uses the store and which external systems it depends on",
+   "tags": [
+    "system",
+    "shopper",
+    "operator",
+    "pocketbase",
+    "analytics",
+    "courier"
+   ],
+   "code": [
+    "src/lib/pocketbase.ts"
+   ],
+   "updated": "2026-12-01",
+   "rules": [],
+   "draft": null,
+   "labels": [
+    "Shopper",
+    "Browses and orders on a phone, often from an ad",
+    "Store operator",
+    "Confirms, ships and cancels orders",
+    "Acme Wear web store",
+    "Catalog, cart, checkout, account",
+    "PocketBase",
+    "Auth, catalog, orders, cart (hosted)",
+    "PostHog",
+    "Product analytics",
+    "Meta Pixel",
+    "Ad attribution",
+    "Courier",
+    "Delivers and collects cash",
+    "Browses and orders",
+    "HTTPS",
+    "Reads/writes data",
+    "HTTPS/JSON",
+    "Manages orders",
+    "Admin UI",
+    "Sends events",
+    "Sends purchase events",
+    "Hands over parcels"
+   ],
+   "valid": true,
+   "issues": [],
+   "sha256": "b00a4a6302b8b093c9f5ad9ab267486f5e2fddffc625c5da01ee022367ec51f3",
+   "chars": 1054
+  },
+  {
+   "path": "data/erd.mmd",
+   "title": "Data model",
+   "type": "erd",
+   "summary": "PocketBase collections for users, products, orders and their relations",
+   "tags": [
+    "data",
+    "order",
+    "product",
+    "user",
+    "collection",
+    "cart"
+   ],
+   "code": [
+    "src/types"
+   ],
+   "updated": "2026-12-01",
+   "rules": [],
+   "draft": null,
+   "labels": [
+    "ordered as",
+    "USER",
+    "ORDER",
+    "ORDER_ITEM",
+    "PRODUCT"
+   ],
+   "valid": true,
+   "issues": [],
+   "sha256": "0b2290206f0bc731c34dec1ed3b999c9bc0bc5d961dc6972f349c8b6490e59bc",
+   "chars": 755
+  },
+  {
+   "path": "flows/checkout-validation.mmd",
+   "title": "Checkout validation and pricing rules",
+   "type": "flowchart",
+   "summary": "Validation, shipping price and order-merge rules applied when the checkout form is submitted",
+   "tags": [
+    "checkout",
+    "validation",
+    "shipping",
+    "price",
+    "total",
+    "merge",
+    "phone",
+    "city"
+   ],
+   "code": [
+    "src/app/(main)/checkout/page.tsx",
+    "src/lib/shipping.ts"
+   ],
+   "updated": "2026-12-01",
+   "rules": [
+    "R1",
+    "R3"
+   ],
+   "draft": null,
+   "labels": [
+    "Shopper taps Place order",
+    "Phone valid?",
+    "Show phone error",
+    "City selected?",
+    "Show city error",
+    "Shipping price = zone price of city",
+    "Display total = subtotal + shipping",
+    "Order by same phone in last 5 min?",
+    "Send merge_order_id",
+    "Create new order",
+    "POST create-full",
+    "Show success modal",
+    "no",
+    "yes"
+   ],
+   "valid": true,
+   "issues": [],
+   "sha256": "a4becbc68e316702d73dc600de360cdcdb49d32ee9ae92bb24d123c1faa419a3",
+   "chars": 900
+  },
+  {
+   "path": "journeys/checkout.mmd",
+   "title": "Checkout journey",
+   "type": "user-journey",
+   "summary": "How a shopper goes from a product seen in an ad to a placed cash-on-delivery order",
+   "tags": [
+    "checkout",
+    "cart",
+    "order",
+    "cod",
+    "shipping",
+    "mobile",
+    "ads"
+   ],
+   "code": [
+    "src/app/(main)/checkout",
+    "src/app/(main)/cart"
+   ],
+   "updated": "2026-12-01",
+   "rules": [
+    "R2"
+   ],
+   "draft": null,
+   "labels": [
+    "Discover",
+    "Cart",
+    "Checkout",
+    "After order",
+    "Tap ad and land on product",
+    "Pick size and colour",
+    "Add to cart",
+    "Review cart and subtotal",
+    "Enter phone and city",
+    "See shipping price",
+    "Choose cash on delivery",
+    "Place order",
+    "See confirmation",
+    "Receive call from operator"
+   ],
+   "valid": true,
+   "issues": [],
+   "sha256": "29806f01777fd5846e64f277a121f8fefcc94d41350d902201261f4ad2015e1a",
+   "chars": 780
+  },
+  {
+   "path": "sequences/login.mmd",
+   "title": "Login sequence",
+   "type": "sequence",
+   "summary": "Phone/email login against PocketBase auth and how the session is kept",
+   "tags": [
+    "auth",
+    "login",
+    "session",
+    "account",
+    "pocketbase"
+   ],
+   "code": [
+    "src/contexts/auth-context.tsx"
+   ],
+   "updated": "2026-12-01",
+   "rules": [],
+   "draft": null,
+   "labels": [
+    "Shopper",
+    "Web app",
+    "PocketBase auth",
+    "Login sequence",
+    "Submit login form",
+    "authWithPassword",
+    "Token and user record",
+    "Store auth in auth context",
+    "Redirect to account"
+   ],
+   "valid": true,
+   "issues": [],
+   "sha256": "848479cb5c7c00e4b4869df5b654cff88025b82dfd4ad152d3fb2c142a89cab3",
+   "chars": 501
+  },
+  {
+   "path": "sequences/place-order.mmd",
+   "title": "Place order sequence",
+   "type": "sequence",
+   "summary": "Technical sequence when the checkout form is submitted, including server-side totals",
+   "tags": [
+    "checkout",
+    "order",
+    "create-full",
+    "pocketbase",
+    "hooks",
+    "analytics",
+    "total"
+   ],
+   "code": [
+    "src/app/(main)/checkout/page.tsx",
+    "src/services"
+   ],
+   "updated": "2026-12-01",
+   "rules": [
+    "R1",
+    "R3"
+   ],
+   "draft": null,
+   "labels": [
+    "Shopper",
+    "Web app (checkout)",
+    "Order hooks",
+    "PocketBase DB",
+    "PostHog / Meta",
+    "Place order sequence",
+    "Place order",
+    "Validate form, compute display total",
+    "POST /api/orders/create-full (items, city, payment)",
+    "Find recent order by phone",
+    "Append items, recompute total_price",
+    "Create order, total_price = items subtotal",
+    "Order id",
+    "order_completed, Purchase",
+    "Success modal"
+   ],
+   "valid": true,
+   "issues": [],
+   "sha256": "6075b371a69b7f6d6f3ec0a8a9d1063e808eb4ac286b69845c8251449f921f25",
+   "chars": 897
+  },
+  {
+   "path": "states/order.mmd",
+   "title": "Order lifecycle",
+   "type": "state",
+   "summary": "Order statuses, the events that move an order and who triggers them",
+   "tags": [
+    "order",
+    "status",
+    "lifecycle",
+    "cancel",
+    "delivery",
+    "cod",
+    "operator"
+   ],
+   "code": [
+    "src/lib/customer-orders.ts"
+   ],
+   "updated": "2026-12-01",
+   "rules": [
+    "R3"
+   ],
+   "draft": null,
+   "labels": [
+    "Pending",
+    "Confirmed",
+    "Shipped",
+    "Delivered",
+    "Cancelled",
+    "Returned",
+    "shopper places order",
+    "merged with a new order (5 min window)",
+    "operator confirms by phone",
+    "shopper or operator cancels",
+    "handed to courier",
+    "courier collects cash",
+    "refused at door"
+   ],
+   "valid": true,
+   "issues": [],
+   "sha256": "73444a611bc01c285755a8de75b0909b8e1d7fef8396700bd542472361158b77",
+   "chars": 683
+  }
+ ],
+ "features": [
+  {
+   "slug": "cod-fee",
+   "name": "Cash on delivery fee",
+   "status": "proposed",
+   "path": "features/cod-fee",
+   "impacts": [
+    "flows/checkout-validation.mmd",
+    "sequences/place-order.mmd",
+    "data/erd.mmd"
+   ],
+   "proposals": [
+    "flows/checkout-validation.mmd"
+   ],
+   "updated": "2026-12-01"
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "text": "Order totals are computed server-side in the order hooks",
+   "tags": [
+    "order",
+    "total",
+    "price",
+    "fee",
+    "checkout",
+    "payment"
+   ],
+   "code": [
+    "pb_hooks/orders.pb.js:createFull"
+   ],
+   "why": "the client total is display-only, so a tampered request cannot change what the shopper pays",
+   "scope": "global"
+  },
+  {
+   "id": "R2",
+   "text": "Every screen works in Arabic (RTL), French and English",
+   "tags": [
+    "i18n",
+    "translation",
+    "language",
+    "rtl",
+    "ui",
+    "checkout"
+   ],
+   "code": [
+    "src/i18n"
+   ],
+   "why": "Arabic is the default language; most shoppers use it on a phone",
+   "scope": "local"
+  },
+  {
+   "id": "R3",
+   "text": "Orders by the same phone within 5 minutes are merged, and per-order charges apply once",
+   "tags": [
+    "order",
+    "merge",
+    "phone",
+    "fee",
+    "shipping"
+   ],
+   "code": [
+    "pb_hooks/orders.pb.js:mergeOrder"
+   ],
+   "why": "shoppers often add a second item right after ordering; double fees caused refunds",
+   "scope": "local"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Order",
+   "aliases": [
+    "purchase",
+    "checkout",
+    "commande"
+   ],
+   "definition": "a placed purchase; has a status lifecycle (`states/order.mmd`)."
+  },
+  {
+   "term": "COD",
+   "aliases": [
+    "cash on delivery",
+    "cash",
+    "payment",
+    "fee"
+   ],
+   "definition": "cash on delivery, the default payment method."
+  },
+  {
+   "term": "Shipping price",
+   "aliases": [
+    "delivery",
+    "shipping",
+    "fee",
+    "zone"
+   ],
+   "definition": "flat fee by city zone (`flows/checkout-validation.mmd`)."
+  },
+  {
+   "term": "Collection",
+   "aliases": [
+    "catalog",
+    "category"
+   ],
+   "definition": "a curated product list (season, sale, new arrivals)."
+  },
+  {
+   "term": "Product",
+   "aliases": [
+    "item",
+    "article",
+    "catalog"
+   ],
+   "definition": "something on sale, with sizes and colours."
+  },
+  {
+   "term": "User",
+   "aliases": [
+    "shopper",
+    "customer",
+    "account"
+   ],
+   "definition": "a shopper with an account (guests have none)."
+  }
+ ],
+ "types": {
+  "c4-context": 1,
+  "c4-container": 1,
+  "c4-component": 1,
+  "deployment": 0,
+  "user-journey": 1,
+  "flowchart": 1,
+  "state": 1,
+  "sequence": 2,
+  "erd": 1,
+  "class": 0
+ }
+}

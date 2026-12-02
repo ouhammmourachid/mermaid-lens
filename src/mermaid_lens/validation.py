@@ -135,6 +135,14 @@ def validate_script(script: str, max_nodes: int = 80) -> List[Issue]:
         issues += _er(rest)
     elif dtype == "sequenceDiagram":
         issues += _sequence(rest)
+    elif dtype == "journey":
+        issues += _journey(rest)
+    elif dtype in ("stateDiagram", "stateDiagram-v2"):
+        issues += _state(rest)
+    elif dtype == "classDiagram":
+        issues += _class(rest)
+    elif dtype.startswith("C4"):
+        issues += _c4(rest)
     else:
         for ln, s in rest:
             if not _balanced(s):
@@ -299,6 +307,180 @@ def _sequence(rest: List[Tuple[int, str]]) -> List[Issue]:
     return issues
 
 
+JOURNEY_TASK_RE = re.compile(r"^([^:]+):\s*(\d+)\s*(?::\s*(.+))?$")
+
+
+def _journey(rest: List[Tuple[int, str]]) -> List[Issue]:
+    issues: List[Issue] = []
+    tasks = 0
+    for ln, s in rest:
+        if s.startswith(("title ", "section ", "accTitle", "accDescr")):
+            continue
+        m = JOURNEY_TASK_RE.match(s)
+        if not m:
+            issues.append(Issue("error", ln, f"journey line must be 'Task: score: Actor, ...' (got {s[:60]!r})"))
+            continue
+        tasks += 1
+        if not 1 <= int(m.group(2)) <= 5:
+            issues.append(Issue("error", ln, f"journey score must be 1-5 (got {m.group(2)})"))
+        if not m.group(3):
+            issues.append(Issue("warning", ln, "journey task has no actor"))
+    if not tasks:
+        issues.append(Issue("error", None, "journey has no tasks"))
+    return issues
+
+
+STATE_TRANSITION_RE = re.compile(r"^(\[\*\]|[\w.]+)\s*-->\s*(\[\*\]|[\w.]+)\s*(?::\s*.*)?$")
+
+
+def _state(rest: List[Tuple[int, str]]) -> List[Issue]:
+    issues: List[Issue] = []
+    depth = 0
+    in_note = False
+    transitions = 0
+    for ln, s in rest:
+        if in_note:
+            if s == "end note":
+                in_note = False
+            continue
+        if s.startswith("note ") and ":" not in s:
+            in_note = True
+            continue
+        if s.startswith("note "):
+            continue
+        if s.startswith("state ") and s.endswith("{"):
+            depth += 1
+            continue
+        if s == "}":
+            depth -= 1
+            if depth < 0:
+                issues.append(Issue("error", ln, "'}' without an open composite state"))
+                depth = 0
+            continue
+        if s.startswith(("state ", "direction ", "classDef ", "class ", "accTitle", "accDescr")) or s in ("--",):
+            continue
+        if STATE_TRANSITION_RE.match(s):
+            transitions += 1
+            continue
+        if re.match(r"^[\w.]+\s*:\s*.+$", s) or re.match(r"^[\w.]+$", s) or re.match(r"^[\w.]+:::[\w-]+$", s):
+            continue
+        issues.append(Issue("error", ln, f"cannot parse stateDiagram statement {s[:60]!r}"))
+    if depth > 0:
+        issues.append(Issue("error", None, "composite state block is never closed with '}'"))
+    if in_note:
+        issues.append(Issue("error", None, "note block is never closed with 'end note'"))
+    if not transitions:
+        issues.append(Issue("warning", None, "state diagram has no transitions"))
+    return issues
+
+
+CLASS_REL_RE = re.compile(r"^[\w~<>,]+\s*(\"[^\"]*\"\s*)?(<\|--|--\|>|\*--|--\*|o--|--o|-->|<--|--|\.\.>|<\.\.|\.\.\|>|<\|\.\.|\.\.)"
+                          r"\s*(\"[^\"]*\"\s*)?[\w~<>,]+\s*(:.*)?$")
+
+
+def _class(rest: List[Tuple[int, str]]) -> List[Issue]:
+    issues: List[Issue] = []
+    depth = 0
+    for ln, s in rest:
+        if depth:
+            if s == "}":
+                depth -= 1
+            continue
+        if re.match(r"^class\s+[\w~<>,]+(\[\"[^\"]*\"\])?\s*\{$", s):
+            depth += 1
+            continue
+        if re.match(r"^class\s+[\w~<>,]+", s) or s.startswith(("<<", "note", "direction ", "classDef ", "style ",
+                                                                   "click ", "link ", "callback ", "namespace ")):
+            continue
+        if s == "}":
+            continue  # namespace close
+        if CLASS_REL_RE.match(s) or re.match(r"^[\w~]+\s*:\s*.+$", s):
+            continue
+        issues.append(Issue("error", ln, f"cannot parse classDiagram statement {s[:60]!r}"))
+    if depth:
+        issues.append(Issue("error", None, "class body is never closed with '}'"))
+    return issues
+
+
+C4_ELEMENTS = {
+    "Person", "Person_Ext", "System", "System_Ext", "SystemDb", "SystemDb_Ext", "SystemQueue", "SystemQueue_Ext",
+    "Container", "Container_Ext", "ContainerDb", "ContainerDb_Ext", "ContainerQueue", "ContainerQueue_Ext",
+    "Component", "Component_Ext", "ComponentDb", "ComponentDb_Ext", "ComponentQueue", "ComponentQueue_Ext",
+}
+C4_BOUNDARIES = {"Boundary", "Enterprise_Boundary", "System_Boundary", "Container_Boundary", "Deployment_Node",
+                 "Node", "Node_L", "Node_R"}
+C4_RELS = {"Rel", "BiRel", "Rel_U", "Rel_Up", "Rel_D", "Rel_Down", "Rel_L", "Rel_Left", "Rel_R", "Rel_Right",
+           "Rel_Back", "RelIndex"}
+C4_STYLE = {"UpdateElementStyle", "UpdateRelStyle", "UpdateLayoutConfig", "UpdateBoundaryStyle", "AddElementTag",
+            "AddRelTag"}
+C4_CALL_RE = re.compile(r"^(\w+)\((.*)\)\s*(\{)?$")
+
+
+def _c4_args(text: str) -> List[str]:
+    args, cur, quoted = [], "", False
+    for ch in text:
+        if ch == '"':
+            quoted = not quoted
+        if ch == "," and not quoted:
+            args.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        args.append(cur.strip())
+    return args
+
+
+def _c4(rest: List[Tuple[int, str]]) -> List[Issue]:
+    issues: List[Issue] = []
+    depth = 0
+    aliases = set()
+    rels: List[Tuple[int, str, str]] = []
+    for ln, s in rest:
+        if s.startswith("title "):
+            continue
+        if s == "}":
+            depth -= 1
+            if depth < 0:
+                issues.append(Issue("error", ln, "'}' without an open boundary"))
+                depth = 0
+            continue
+        if s.count('"') % 2:
+            issues.append(Issue("error", ln, "unbalanced double quotes"))
+            continue
+        m = C4_CALL_RE.match(s)
+        if not m:
+            issues.append(Issue("error", ln, f"cannot parse C4 statement {s[:60]!r}"))
+            continue
+        fn, args, brace = m.group(1), _c4_args(m.group(2)), m.group(3)
+        if fn in C4_BOUNDARIES:
+            if not brace:
+                issues.append(Issue("error", ln, f"{fn} must open a block with '{{'"))
+            else:
+                depth += 1
+            if args:
+                aliases.add(args[0])
+        elif fn in C4_ELEMENTS:
+            if len(args) < 2:
+                issues.append(Issue("error", ln, f"{fn} needs at least (alias, label)"))
+            elif args:
+                aliases.add(args[0])
+        elif fn in C4_RELS:
+            if len(args) < 3:
+                issues.append(Issue("error", ln, f"{fn} needs at least (from, to, label)"))
+            else:
+                rels.append((ln, args[0], args[1]))
+        elif fn not in C4_STYLE:
+            issues.append(Issue("error", ln, f"unknown C4 function {fn!r}"))
+    if depth > 0:
+        issues.append(Issue("error", None, "boundary block is never closed with '}'"))
+    for ln, a, b in rels:
+        for alias in (a, b):
+            if alias not in aliases:
+                issues.append(Issue("warning", ln, f"relationship references undefined element {alias!r}"))
+    return issues
+
+
 def errors(issues: List[Issue]) -> List[Issue]:
     return [i for i in issues if i.level == "error"]
 
@@ -308,6 +490,7 @@ def validate_file(path: Path) -> List[Issue]:
 
 
 def validate_directory(mermaid_dir: Path) -> Dict[str, List[Issue]]:
+    """Validate every diagram under ``.mermaid/`` (including feature proposals)."""
     results: Dict[str, List[Issue]] = {}
     for path in sorted(mermaid_dir.rglob("*.mmd")):
         rel = path.relative_to(mermaid_dir).as_posix()

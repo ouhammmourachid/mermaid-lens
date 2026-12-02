@@ -1,0 +1,20 @@
+---
+title: Order lifecycle
+---
+%% @type: state
+%% @summary: Order statuses, the events that move an order and who triggers them
+%% @tags: order, status, lifecycle, cancel, delivery, cod, operator
+%% @code: src/lib/customer-orders.ts
+%% @rules: R3
+%% @updated: 2026-12-01
+stateDiagram-v2
+  [*] --> Pending: shopper places order
+  Pending --> Pending: merged with a new order (5 min window)
+  Pending --> Confirmed: operator confirms by phone
+  Pending --> Cancelled: shopper or operator cancels
+  Confirmed --> Shipped: handed to courier
+  Shipped --> Delivered: courier collects cash
+  Shipped --> Returned: refused at door
+  Delivered --> [*]
+  Cancelled --> [*]
+  Returned --> [*]

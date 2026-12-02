@@ -1,278 +1,172 @@
-"""Static knowledge about libraries, images and file conventions.
+"""Project knowledge beyond the diagrams: rules (invariants), the glossary and past design decisions.
 
-Kept in one place so new technologies can be added without touching extractor
-logic. Keys are normalised distribution / package names (lower-case, ``_`` -> ``-``).
+``.mermaid/rules.md``: one ``## R<n>: <rule>`` heading per invariant, then optional fields::
+
+    ## R1: Every system action writes an audit event
+    - tags: audit, activity, execute
+    - code: core/audit/services.py:record_event
+    - why: the Activity feed and support rely on it
+    - scope: global            # returned for every task, not only matching ones
+
+Glossary entries live in ``overview.md`` (section "Key concepts (glossary)") and/or ``.mermaid/glossary.md``::
+
+    - **COD** (aka: cash on delivery, cash, payment): the default payment method
+
+Terms and their aliases become per-project synonyms for ``mermaid-py context``.
+Pure text parsing: no imports from the rest of the package.
 """
 
 from __future__ import annotations
 
-from typing import Dict, Optional, Tuple
+import re
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional
 
-# distribution name -> (technology name, category)
-PYTHON_PACKAGES: Dict[str, Tuple[str, str]] = {
-    "django": ("Django", "framework"),
-    "djangorestframework": ("Django REST Framework", "framework"),
-    "fastapi": ("FastAPI", "framework"),
-    "flask": ("Flask", "framework"),
-    "starlette": ("Starlette", "framework"),
-    "celery": ("Celery", "queue"),
-    "rq": ("RQ", "queue"),
-    "dramatiq": ("Dramatiq", "queue"),
-    "sqlalchemy": ("SQLAlchemy", "orm"),
-    "sqlmodel": ("SQLModel", "orm"),
-    "alembic": ("Alembic", "migrations"),
-    "psycopg2": ("PostgreSQL", "database"),
-    "psycopg2-binary": ("PostgreSQL", "database"),
-    "psycopg": ("PostgreSQL", "database"),
-    "asyncpg": ("PostgreSQL", "database"),
-    "pymysql": ("MySQL", "database"),
-    "mysqlclient": ("MySQL", "database"),
-    "pymongo": ("MongoDB", "database"),
-    "motor": ("MongoDB", "database"),
-    "redis": ("Redis", "cache"),
-    "django-redis": ("Redis", "cache"),
-    "kafka-python": ("Kafka", "queue"),
-    "confluent-kafka": ("Kafka", "queue"),
-    "pika": ("RabbitMQ", "queue"),
-    "boto3": ("AWS SDK (boto3)", "cloud"),
-    "aioboto3": ("AWS SDK (boto3)", "cloud"),
-    "uvicorn": ("Uvicorn", "server"),
-    "gunicorn": ("Gunicorn", "server"),
-    "pytest": ("pytest", "testing"),
-    "pyjwt": ("JWT", "auth"),
-    "python-jose": ("JWT", "auth"),
-    "djangorestframework-simplejwt": ("Simple JWT", "auth"),
-    "django-allauth": ("django-allauth", "auth"),
-    "authlib": ("Authlib", "auth"),
-    "passlib": ("passlib", "auth"),
-    "dj-database-url": ("dj-database-url", "library"),
-    "pydantic": ("Pydantic", "library"),
-    "requests": ("requests", "http-client"),
-    "httpx": ("httpx", "http-client"),
-}
+RULES = "rules.md"
+GLOSSARY = "glossary.md"
 
-JS_PACKAGES: Dict[str, Tuple[str, str]] = {
-    "next": ("Next.js", "framework"),
-    "react": ("React", "framework"),
-    "vue": ("Vue", "framework"),
-    "express": ("Express", "framework"),
-    "fastify": ("Fastify", "framework"),
-    "@nestjs/core": ("NestJS", "framework"),
-    "typescript": ("TypeScript", "language"),
-    "prisma": ("Prisma", "orm"),
-    "@prisma/client": ("Prisma", "orm"),
-    "typeorm": ("TypeORM", "orm"),
-    "sequelize": ("Sequelize", "orm"),
-    "drizzle-orm": ("Drizzle", "orm"),
-    "mongoose": ("MongoDB", "database"),
-    "pg": ("PostgreSQL", "database"),
-    "postgres": ("PostgreSQL", "database"),
-    "mysql2": ("MySQL", "database"),
-    "redis": ("Redis", "cache"),
-    "ioredis": ("Redis", "cache"),
-    "bullmq": ("BullMQ", "queue"),
-    "bull": ("Bull", "queue"),
-    "amqplib": ("RabbitMQ", "queue"),
-    "kafkajs": ("Kafka", "queue"),
-    "next-auth": ("NextAuth.js", "auth"),
-    "@auth/core": ("Auth.js", "auth"),
-    "passport": ("Passport", "auth"),
-    "jsonwebtoken": ("JWT", "auth"),
-    "jest": ("Jest", "testing"),
-    "vitest": ("Vitest", "testing"),
-    "@playwright/test": ("Playwright", "testing"),
-    "cypress": ("Cypress", "testing"),
-    "aws-cdk-lib": ("AWS CDK", "infra"),
-    "aws-sdk": ("AWS SDK", "cloud"),
-    "pocketbase": ("PocketBase", "database"),
-    "next-intl": ("next-intl", "library"),
-    "axios": ("axios", "http-client"),
-}
+RULE_HEAD_RE = re.compile(r"^##\s+(R[\w-]*)\s*[:.\-–—]\s*(.+?)\s*$")
+RULE_FIELD_RE = re.compile(r"^\s*[-*]\s*(tags|code|why|scope|applies)\s*:\s*(.*)$", re.I)
+GLOSS_RE = re.compile(
+    r"^\s*[-*]\s*\*\*(?P<term>[^*]+?)\*\*\s*"
+    r"(?:\((?:aka|also|a\.k\.a\.?|synonyms?)\s*:?\s*(?P<aka>[^)]*)\))?\s*"
+    r"(?:[:—–-]\s*(?P<definition>.*))?$",
+    re.I,
+)
 
-# import / package name -> external system name
-PY_INTEGRATIONS: Dict[str, str] = {
-    "stripe": "Stripe",
-    "sendgrid": "SendGrid",
-    "twilio": "Twilio",
-    "openai": "OpenAI",
-    "anthropic": "Anthropic",
-    "sentry_sdk": "Sentry",
-    "slack_sdk": "Slack",
-    "mailgun": "Mailgun",
-    "firebase_admin": "Firebase",
-    "google.cloud": "Google Cloud",
-    "paypalrestsdk": "PayPal",
-    "braintree": "Braintree",
-    "supabase": "Supabase",
-}
+RULES_TEMPLATE = """# Rules: {system}
 
-JS_INTEGRATIONS: Dict[str, str] = {
-    "stripe": "Stripe",
-    "@stripe/stripe-js": "Stripe",
-    "@sendgrid/mail": "SendGrid",
-    "twilio": "Twilio",
-    "openai": "OpenAI",
-    "@anthropic-ai/sdk": "Anthropic",
-    "@sentry/nextjs": "Sentry",
-    "@sentry/node": "Sentry",
-    "@sentry/react": "Sentry",
-    "@supabase/supabase-js": "Supabase",
-    "firebase": "Firebase",
-    "firebase-admin": "Firebase",
-    "resend": "Resend",
-    "@clerk/nextjs": "Clerk",
-    "@auth0/nextjs-auth0": "Auth0",
-    "algoliasearch": "Algolia",
-    "pocketbase": "PocketBase",
-    "posthog-js": "PostHog",
-    "posthog-node": "PostHog",
-    "@vercel/analytics": "Vercel Analytics",
-}
+> Invariants every change must respect: the things a senior developer on this project would tell you
+> before you touch the code. `mermaid-py context` returns the rules that apply to a task, and diagrams can
+> point at them with `%% @rules: R1, R3`.
+>
+> Format: one `## R<n>: <rule in one sentence>` heading per rule, then optional lines
+> `- tags:` (keywords), `- code:` (path or path:symbol that enforces/implements it), `- why:`,
+> `- scope: global` (applies to every change). Keep each rule short and checkable.
 
-# docker image name fragment -> (kind, technology, layer)
-IMAGE_KINDS: Dict[str, Tuple[str, str]] = {
-    "postgres": ("database", "PostgreSQL"),
-    "postgis": ("database", "PostgreSQL"),
-    "mysql": ("database", "MySQL"),
-    "mariadb": ("database", "MariaDB"),
-    "mongo": ("database", "MongoDB"),
-    "redis": ("cache", "Redis"),
-    "valkey": ("cache", "Valkey"),
-    "memcached": ("cache", "Memcached"),
-    "rabbitmq": ("queue", "RabbitMQ"),
-    "kafka": ("queue", "Kafka"),
-    "nginx": ("infra", "nginx"),
-    "traefik": ("infra", "Traefik"),
-    "caddy": ("infra", "Caddy"),
-    "elasticsearch": ("database", "Elasticsearch"),
-    "opensearch": ("database", "OpenSearch"),
-    "minio": ("infra", "MinIO"),
-    "localstack": ("infra", "LocalStack"),
-    "mailhog": ("infra", "MailHog"),
-}
-
-AWS_RESOURCE_LABELS: Dict[str, str] = {
-    "aws_db_instance": "RDS instance",
-    "aws_rds_cluster": "RDS cluster",
-    "aws_s3_bucket": "S3 bucket",
-    "aws_sqs_queue": "SQS queue",
-    "aws_sns_topic": "SNS topic",
-    "aws_lambda_function": "Lambda function",
-    "aws_ecs_service": "ECS service",
-    "aws_ecs_cluster": "ECS cluster",
-    "aws_ecs_task_definition": "ECS task definition",
-    "aws_lb": "Load balancer",
-    "aws_alb": "Load balancer",
-    "aws_elasticache_cluster": "ElastiCache",
-    "aws_elasticache_replication_group": "ElastiCache",
-    "aws_cloudfront_distribution": "CloudFront",
-    "aws_api_gateway_rest_api": "API Gateway",
-    "aws_apigatewayv2_api": "API Gateway",
-    "aws_dynamodb_table": "DynamoDB table",
-    "aws_cognito_user_pool": "Cognito user pool",
-    "aws_ecr_repository": "ECR repository",
-    "aws_vpc": "VPC",
-    "aws_instance": "EC2 instance",
-    "aws_eks_cluster": "EKS cluster",
-    "aws_secretsmanager_secret": "Secrets Manager secret",
-}
-
-CFN_TYPE_LABELS: Dict[str, str] = {
-    "AWS::Serverless::Function": "Lambda function",
-    "AWS::Lambda::Function": "Lambda function",
-    "AWS::S3::Bucket": "S3 bucket",
-    "AWS::SQS::Queue": "SQS queue",
-    "AWS::SNS::Topic": "SNS topic",
-    "AWS::DynamoDB::Table": "DynamoDB table",
-    "AWS::RDS::DBInstance": "RDS instance",
-    "AWS::Serverless::Api": "API Gateway",
-    "AWS::ApiGateway::RestApi": "API Gateway",
-    "AWS::ECS::Service": "ECS service",
-}
-
-BOTO3_SERVICES: Dict[str, str] = {
-    "s3": "AWS S3",
-    "sqs": "AWS SQS",
-    "sns": "AWS SNS",
-    "dynamodb": "AWS DynamoDB",
-    "ses": "AWS SES",
-    "lambda": "AWS Lambda",
-    "secretsmanager": "AWS Secrets Manager",
-    "kinesis": "AWS Kinesis",
-    "events": "AWS EventBridge",
-    "cognito-idp": "AWS Cognito",
-    "rekognition": "AWS Rekognition",
-    "bedrock-runtime": "AWS Bedrock",
-}
-
-# filename stem -> architectural role (Python & JS)
-ROLE_BY_STEM: Dict[str, str] = {
-    "views": "API",
-    "viewsets": "API",
-    "api": "API",
-    "routes": "API",
-    "router": "API",
-    "routers": "API",
-    "endpoints": "API",
-    "controllers": "API",
-    "controller": "API",
-    "handlers": "API",
-    "urls": "Routing",
-    "services": "Services",
-    "service": "Services",
-    "use_cases": "Services",
-    "usecases": "Services",
-    "domain": "Services",
-    "logic": "Services",
-    "models": "Models",
-    "model": "Models",
-    "entities": "Models",
-    "tables": "Models",
-    "schema": "Schemas",
-    "schemas": "Schemas",
-    "serializers": "Schemas",
-    "forms": "Schemas",
-    "dto": "Schemas",
-    "tasks": "Tasks",
-    "jobs": "Tasks",
-    "workers": "Tasks",
-    "worker": "Tasks",
-    "consumers": "Tasks",
-    "queue": "Tasks",
-    "repositories": "Data access",
-    "repository": "Data access",
-    "crud": "Data access",
-    "dao": "Data access",
-    "db": "Data access",
-    "database": "Data access",
-    "session": "Data access",
-    "clients": "Integrations",
-    "client": "Integrations",
-    "gateways": "Integrations",
-    "gateway": "Integrations",
-    "integrations": "Integrations",
-    "security": "Auth",
-    "auth": "Auth",
-    "authentication": "Auth",
-    "permissions": "Auth",
-    "middleware": "Middleware",
-    "middlewares": "Middleware",
-    "signals": "Events",
-    "events": "Events",
-    "admin": "Admin",
-    "config": "Config",
-    "settings": "Config",
-    "celery": "Config",
-}
+## R1: TODO the most important invariant of this app
+- tags: TODO
+- code:
+- why: TODO
+"""
 
 
-def normalize_dist(name: str) -> str:
-    return name.strip().lower().replace("_", "-").replace(".", "-")
+def _split(value: str) -> List[str]:
+    return [v.strip() for v in value.split(",") if v.strip()]
 
 
-def image_kind(image: str) -> Optional[Tuple[str, str]]:
-    base = image.split("@")[0].rsplit("/", 1)[-1].split(":")[0].lower()
-    for frag, info in IMAGE_KINDS.items():
-        if base == frag or base.startswith(frag + "-") or base.startswith(frag):
-            return info
-    return None
+@dataclass
+class Rule:
+    id: str
+    text: str
+    tags: List[str] = field(default_factory=list)
+    code: List[str] = field(default_factory=list)
+    why: str = ""
+    scope: str = "local"
+
+    @property
+    def is_global(self) -> bool:
+        return self.scope.lower() in ("global", "all", "always")
+
+    @property
+    def todo(self) -> bool:
+        return self.text.upper().startswith("TODO")
+
+    def line(self) -> str:
+        extra = f" (why: {self.why})" if self.why else ""
+        code = f" [code: {', '.join(self.code)}]" if self.code else ""
+        return f"{self.id}: {self.text}{extra}{code}"
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"id": self.id, "text": self.text, "tags": self.tags, "code": self.code, "why": self.why,
+                "scope": self.scope}
+
+
+def parse_rules(text: Optional[str]) -> List[Rule]:
+    rules: List[Rule] = []
+    cur: Optional[Rule] = None
+    for line in (text or "").splitlines():
+        m = RULE_HEAD_RE.match(line)
+        if m:
+            cur = Rule(m.group(1), m.group(2))
+            rules.append(cur)
+            continue
+        if line.startswith("#"):
+            cur = None
+            continue
+        if cur is None:
+            continue
+        f = RULE_FIELD_RE.match(line)
+        if f:
+            key, value = f.group(1).lower(), f.group(2).strip()
+            if key in ("tags", "applies"):
+                cur.tags += [t.lower() for t in _split(value) if not t.upper().startswith("TODO")]
+            elif key == "code":
+                cur.code += _split(value)
+            elif key == "why":
+                cur.why = "" if value.upper().startswith("TODO") else value
+            elif key == "scope":
+                cur.scope = value or "local"
+        elif line.strip() and not line.strip().startswith(">"):
+            cur.why = (cur.why + " " + line.strip().lstrip("-* ")).strip()
+    return [r for r in rules if not r.todo]
+
+
+@dataclass
+class Term:
+    term: str
+    aliases: List[str]
+    definition: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"term": self.term, "aliases": self.aliases, "definition": self.definition}
+
+
+def section(markdown: str, heading_word: str) -> str:
+    """Body of the first ``##`` section whose heading contains ``heading_word`` (case-insensitive)."""
+    out: List[str] = []
+    inside = False
+    for line in markdown.splitlines():
+        if line.startswith("## "):
+            if inside:
+                break
+            inside = heading_word.lower() in line.lower()
+            continue
+        if inside:
+            out.append(line)
+    return "\n".join(out)
+
+
+def parse_glossary(overview: Optional[str], glossary: Optional[str]) -> List[Term]:
+    terms: Dict[str, Term] = {}
+    sources = [section(overview or "", "glossary") or section(overview or "", "concepts"), glossary or ""]
+    for text in sources:
+        for line in text.splitlines():
+            m = GLOSS_RE.match(line)
+            if not m:
+                continue
+            names = [n.strip() for n in re.split(r"\s*/\s*", m.group("term")) if n.strip()]
+            if not names or names[0].upper().startswith("TODO"):
+                continue
+            aliases = names[1:] + _split(m.group("aka") or "")
+            key = names[0].lower()
+            if key in terms:
+                terms[key].aliases = list(dict.fromkeys(terms[key].aliases + aliases))
+            else:
+                terms[key] = Term(names[0], aliases, (m.group("definition") or "").strip())
+    return list(terms.values())
+
+
+def glossary_names(terms: List[Term]) -> List[str]:
+    return [n.lower() for t in terms for n in [t.term, *t.aliases]]
+
+
+# --------------------------------------------------------------------------- decisions (feature design.md)
+def decisions_excerpt(design_md: str, limit: int = 500) -> str:
+    """The "Decisions" section of a feature's design.md (falls back to "Proposed design"), compacted."""
+    body = re.sub(r"^---.*?\n---\n", "", design_md, flags=re.S)
+    text = section(body, "decision") or section(body, "proposed design")
+    lines = [l.strip() for l in text.splitlines()
+             if l.strip() and not l.strip().upper().startswith(("TODO", "| TODO", "|---", "| DIAGRAM"))]
+    out = " ".join(lines)
+    return out if len(out) <= limit else out[: limit - 1].rsplit(" ", 1)[0] + "…"

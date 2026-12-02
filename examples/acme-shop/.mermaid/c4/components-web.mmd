@@ -1,0 +1,25 @@
+---
+title: Web app components
+---
+%% @type: c4-component
+%% @summary: Main components inside the Next.js web app and how checkout depends on them
+%% @tags: nextjs, components, cart, checkout, auth, i18n
+%% @code: src/app/(main), src/contexts, src/lib
+%% @updated: 2026-12-01
+C4Component
+  title Web app components
+  Container_Boundary(web, "Web app") {
+    Component(pages, "Pages", "App Router", "Product, cart, checkout, account")
+    Component(cart, "Cart context", "React context", "Cart items, subtotal, persistence")
+    Component(auth, "Auth context", "React context", "Session, profile, phone")
+    Component(checkout, "Checkout form", "Client component", "Address, city, payment method, summary")
+    Component(shipping, "Shipping rules", "lib", "City zone to shipping price")
+    Component(i18n, "Translations", "JSON + provider", "ar (RTL), fr, en")
+  }
+  System_Ext(pb, "PocketBase", "Backend")
+  Rel(pages, cart, "Reads/updates")
+  Rel(checkout, cart, "Reads items, subtotal")
+  Rel(checkout, auth, "Prefills profile")
+  Rel(checkout, shipping, "Price by city")
+  Rel(checkout, pb, "Places order", "create-full")
+  Rel(pages, i18n, "Translates")

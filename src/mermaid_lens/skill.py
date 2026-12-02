@@ -1,4 +1,4 @@
-"""Install the bundled ``project-architecture`` Claude Code skill."""
+"""Install the bundled ``mermaid-lens`` Claude Code skill."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 from typing import Optional
 
-SKILL_NAME = "project-architecture"
+SKILL_NAME = "mermaid-lens"
 
 
 class SkillInstallError(RuntimeError):

@@ -1,0 +1,22 @@
+---
+title: Checkout validation and pricing rules
+---
+%% @type: flowchart
+%% @summary: Validation, shipping price and order-merge rules applied when the checkout form is submitted
+%% @tags: checkout, validation, shipping, price, total, merge, phone, city
+%% @code: src/app/(main)/checkout/page.tsx, src/lib/shipping.ts
+%% @rules: R1, R3
+%% @updated: 2026-12-01
+flowchart TD
+  submit([Shopper taps Place order]) --> phone{Phone valid?}
+  phone -->|no| phoneErr[Show phone error]
+  phone -->|yes| city{City selected?}
+  city -->|no| cityErr[Show city error]
+  city -->|yes| price[Shipping price = zone price of city]
+  price --> total[Display total = subtotal + shipping]
+  total --> recent{Order by same phone in last 5 min?}
+  recent -->|yes| merge[Send merge_order_id]
+  recent -->|no| create[Create new order]
+  merge --> send[POST create-full]
+  create --> send
+  send --> ok([Show success modal])

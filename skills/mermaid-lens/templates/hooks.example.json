@@ -1,0 +1,20 @@
+{
+  "_comment": "Install with `mermaid-py install-hooks` (merges into .claude/settings.json, idempotent). SessionStart prints a <1k-token design primer (purpose, architecture, rules, diagram list, health) so the agent starts oriented without spending a turn. PostToolUse tells the agent, once per file per session, which diagrams and rules describe the file it just edited.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "mermaid-py prime --quiet-if-missing" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "mermaid-py impact --hook" }
+        ]
+      }
+    ]
+  }
+}
